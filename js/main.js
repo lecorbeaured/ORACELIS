@@ -312,9 +312,33 @@ function hideTimer() {
   currentPhase = -1;
 }
 
+// Remember, per reader and per device, when each variant was last shown, so a
+// returning reader is given a different text. localStorage may be unavailable
+// or cleared - then every reading just picks at random, which is fine.
+const VARIANT_STORE_KEY = 'oracelis_variant_history';
+
+function chooseVariantFor(name, dob) {
+  const key = readerKey(name, dob);
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(VARIANT_STORE_KEY)) || {}; } catch (e) { store = {}; }
+  const variant = nextVariant(store[key]);
+  store[key] = Object.assign({}, store[key], { [variant]: Date.now() });
+  try {
+    // Keep the store small: drop the least recently used readers beyond 20.
+    const keys = Object.keys(store);
+    if (keys.length > 20) {
+      const last = (k) => Math.max.apply(null, Object.values(store[k]).map(Number));
+      keys.sort((a, b) => last(a) - last(b)).slice(0, keys.length - 20).forEach((k) => delete store[k]);
+    }
+    localStorage.setItem(VARIANT_STORE_KEY, JSON.stringify(store));
+  } catch (e) { /* storage unavailable: the choice still stands for this reading */ }
+  return variant;
+}
+
 async function openReading() {
   const data = window.pendingReadingData;
   if (!data) return;
+  const variant = chooseVariantFor(data.firstName, data.dateOfBirth);
 
   // Get an opaque, encrypted token for this reading rather than putting the
   // name/DOB/email straight in the URL — a raw-param link sits in browser
@@ -327,7 +351,8 @@ async function openReading() {
       body: JSON.stringify({
         name: data.firstName,
         dob: data.dateOfBirth,
-        email: data.email
+        email: data.email,
+        variant
       })
     });
     const result = await response.json();
@@ -345,7 +370,8 @@ async function openReading() {
       name: data.firstName,
       dob: data.dateOfBirth,
       email: data.email,
-      tier: 'free'
+      tier: 'free',
+      variant: String(variant)
     });
     url = `reading.html?${params}`;
   }

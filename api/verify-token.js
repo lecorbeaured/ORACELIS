@@ -47,6 +47,8 @@ module.exports = async (req, res) => {
     name: result.data.name,
     dob: result.data.dob,
     email: result.data.email,
-    version: result.data.version
+    // Tokens issued before variants existed have no variant: those readings
+    // were all variant 1.
+    variant: result.data.variant
   });
 };

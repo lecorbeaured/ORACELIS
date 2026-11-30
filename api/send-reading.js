@@ -4,6 +4,7 @@
 const { Resend } = require('resend');
 const { rateLimit } = require('./_rateLimit');
 const { audienceId } = require('./_audience');
+const { normalizeVariant } = require('../js/nodes.js');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -64,7 +65,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { name, email, dob, tier, pages, nodeSign, version, token } = req.body;
+    const { name, email, dob, tier, pages, nodeSign, variant, token } = req.body;
 
     // Validate
     if (!email || !name || !Array.isArray(pages) || pages.length === 0) {
@@ -91,7 +92,7 @@ module.exports = async (req, res) => {
     // the exact same reading; a tier1 reading IS behind one (the signed
     // token issued at purchase), so that's what carries them back in
     // still-unlocked rather than resetting them to the free tier.
-    const unlockUrl = buildUnlockUrl({ tier: tier || 'free', name, dob, version, token });
+    const unlockUrl = buildUnlockUrl({ tier: tier || 'free', name, dob, variant, token });
 
     // Format the reading content for email
     const htmlContent = generateEmailHTML(name, safePages, tier || 'free', unlockUrl);
@@ -161,11 +162,11 @@ module.exports = async (req, res) => {
 };
 
 // Where the CTA button actually points. A free reading has no credential,
-// so we rebuild the same reading from its own name/dob/version. A tier1
+// so we rebuild the same reading from its own name/dob/variant. A tier1
 // reading is only still "unlocked" via its signed token, so that's what
 // has to carry the person back in rather than a dob/name pair the
 // paywall would treat as a brand-new, un-paid visitor.
-function buildUnlockUrl({ tier, name, dob, version, token }) {
+function buildUnlockUrl({ tier, name, dob, variant, token }) {
   const base = 'https://oracelis.app/reading.html';
 
   if (tier === 'tier1' && typeof token === 'string' && token.includes('.')) {
@@ -177,7 +178,7 @@ function buildUnlockUrl({ tier, name, dob, version, token }) {
       name: name || 'Seeker',
       dob,
       tier: 'free',
-      v: String(version || 1),
+      variant: String(normalizeVariant(variant)),
       goto: 'paywall'
     });
     return `${base}?${params.toString()}`;

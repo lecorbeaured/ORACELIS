@@ -7,6 +7,7 @@ const { Resend } = require('resend');
 const { encodeToken, TOKEN_SECRET } = require('./_token');
 const { rateLimit } = require('./_rateLimit');
 const { cancelFollowupPitch } = require('./_followup');
+const { normalizeVariant } = require('../js/nodes.js');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -42,7 +43,7 @@ module.exports = async (req, res) => {
     }
 
     // Get user data from metadata
-    const { tier, name, dob, email, version } = session.metadata;
+    const { tier, name, dob, email, variant } = session.metadata;
 
     // Generate access token
     const token = encodeToken({
@@ -50,7 +51,8 @@ module.exports = async (req, res) => {
       name,
       dob,
       email,
-      version,
+      // Sessions created before variants existed have none -> variant 1.
+      variant: normalizeVariant(variant),
       sessionId
     });
 

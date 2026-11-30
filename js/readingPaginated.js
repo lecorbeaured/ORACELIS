@@ -85,14 +85,17 @@ async function loadReading() {
         userTier = data.tier || 'free';
         const dob = data.dob;
         const email = data.email || null;
+        // Variant was fixed when this reading was created. Tokens from before
+        // variants existed carry none, and those readings were all variant 1.
+        const variant = normalizeVariant(data.variant);
         
         // Store for potential upgrades
-        window.readingUserData = { name: userName, dob, email };
+        window.readingUserData = { name: userName, dob, email, variant };
 
         // One-time Purchase event if this load follows a Stripe payment
         firePurchaseEvent(params, userTier);
 
-        return await initializeReading(dob, email, token);
+        return await initializeReading(dob, email, token, variant);
       }
     } catch (e) {
       console.error('Token verification failed:', e);
@@ -103,20 +106,21 @@ async function loadReading() {
   userName = params.get('name') || 'Seeker';
   const dob = params.get('dob');
   const email = params.get('email');
+  const variant = normalizeVariant(params.get('variant'));
   userTier = params.get('tier') || 'free';
   
   // Store for potential upgrades
-  window.readingUserData = { name: userName, dob, email };
+  window.readingUserData = { name: userName, dob, email, variant };
   
   if (!dob) {
     showError('Missing birth date');
     return;
   }
   
-  await initializeReading(dob, email, null);
+  await initializeReading(dob, email, null, variant);
 }
 
-async function initializeReading(dob, email, token) {
+async function initializeReading(dob, email, token, variant) {
   if (!dob) {
     showError('Missing birth date');
     return;
@@ -137,8 +141,6 @@ async function initializeReading(dob, email, token) {
   // "aries" template is the independent one learning to let others in,
   // titled "The Collaborator's Path" = North Node Libra). Keying by
   // northNode would show everyone the opposite theme.
-  // Variant is derived from name + birth date, so it is stable across visits.
-  const variant = pickVariant(userName, dob);
   const loaded = await loadReadingVariant(nodes.southNode, variant);
   const reading = loaded ? getNodeReading(nodes.southNode, variant) : null;
   if (!reading) {
@@ -189,11 +191,11 @@ async function initializeReading(dob, email, token) {
 
   // Send reading to email (all tiers, in background)
   if (email) {
-    sendReadingToEmail(email, dob, nodeSign, userTier, token);
+    sendReadingToEmail(email, dob, nodeSign, userTier, variant, token);
   }
 }
 
-async function sendReadingToEmail(email, dob, nodeSign, tier, token) {
+async function sendReadingToEmail(email, dob, nodeSign, tier, variant, token) {
   try {
     // Collect pages based on tier
     let accessiblePages;
@@ -221,6 +223,7 @@ async function sendReadingToEmail(email, dob, nodeSign, tier, token) {
         email,
         dob,
         tier,
+        variant,
         token: token || undefined,
         pages: emailPages,
         nodeSign: nodeSign.charAt(0).toUpperCase() + nodeSign.slice(1)

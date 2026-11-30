@@ -24,7 +24,7 @@ async function openCheckout(tier) {
         name: userData.name || 'Guest',
         dob: userData.dob || '',
         email: userData.email || '',
-        version: userData.version || '1'
+        variant: userData.variant || 1
       })
     });
     

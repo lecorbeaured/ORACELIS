@@ -10,7 +10,7 @@
 
 const { encodeToken, TOKEN_SECRET } = require('./_token');
 const { rateLimit } = require('./_rateLimit');
-const { isValidBirthDate } = require('../js/nodes.js');
+const { isValidBirthDate, normalizeVariant } = require('../js/nodes.js');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
     return res.status(429).json({ error: 'Too many requests. Please try again later.' });
   }
 
-  const { name, dob, email, version } = req.body || {};
+  const { name, dob, email, variant } = req.body || {};
 
   if (!dob) {
     return res.status(400).json({ error: 'Missing date of birth' });
@@ -45,7 +45,9 @@ module.exports = async (req, res) => {
     name: name || 'Seeker',
     dob,
     email: email || '',
-    version: version || '1'
+    // Which written variant this reading shows; fixed at creation so the link
+    // always reopens the same text. Missing/invalid -> variant 1.
+    variant: normalizeVariant(variant)
   });
 
   return res.status(200).json({ token });

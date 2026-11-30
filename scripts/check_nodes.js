@@ -5,7 +5,7 @@
 //  2. Interior rows last about 18 months (the node takes ~18.6 years / 12).
 //  3. Known anchors, and that bad input returns null instead of a guess.
 const assert = require('assert');
-const { nodeTransits, calculateNodes, isValidBirthDate, oppositeSign, READING_VARIANTS, pickVariant } = require('../js/nodes.js');
+const { nodeTransits, calculateNodes, isValidBirthDate, oppositeSign, READING_VARIANTS, normalizeVariant, readerKey, nextVariant } = require('../js/nodes.js');
 
 const SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 const day = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
@@ -92,18 +92,52 @@ check('reading templates are keyed by South node (theme matches North node path)
   finally { console.error = origError; }
 });
 
-check('pickVariant is deterministic, in range and roughly even', () => {
-  assert.strictEqual(pickVariant('Ada', '2000-01-01'), pickVariant(' ADA ', '2000-01-01'), 'case/space-insensitive name');
-  assert.strictEqual(pickVariant('Ada', '2000-01-01'), pickVariant('Ada', '2000-01-01'));
+check('returning readers rotate: all variants shown before any repeat, never the same twice in a row', () => {
+  // simulate one reader requesting many readings, recording each shown variant
+  for (const seed of [0, 0.3, 0.6, 0.99]) {
+    const shown = {};
+    let t = 1000;
+    let last = null;
+    const order = [];
+    for (let i = 0; i < READING_VARIANTS * 3; i++) {
+      const v = nextVariant(shown, () => seed);
+      assert.ok(Number.isInteger(v) && v >= 1 && v <= READING_VARIANTS, 'out of range: ' + v);
+      assert.notStrictEqual(v, last, `repeat of variant ${v} at request ${i + 1}`);
+      shown[v] = (t += 1000);
+      last = v;
+      order.push(v);
+    }
+    // each window of READING_VARIANTS requests contains every variant exactly once
+    for (let w = 0; w < 3; w++) {
+      const win = order.slice(w * READING_VARIANTS, (w + 1) * READING_VARIANTS).sort().join();
+      assert.strictEqual(win, Array.from({ length: READING_VARIANTS }, (_, i) => i + 1).join(), `window ${w}: ${order}`);
+    }
+  }
+});
+
+check('first reading for a new reader is spread across variants', () => {
   const counts = {};
   for (let i = 0; i < 3000; i++) {
-    const v = pickVariant('name' + i, '1990-01-' + String(1 + (i % 28)).padStart(2, '0'));
-    assert.ok(Number.isInteger(v) && v >= 1 && v <= READING_VARIANTS, 'out of range: ' + v);
+    const v = nextVariant({}, Math.random);
     counts[v] = (counts[v] || 0) + 1;
   }
-  for (let v = 1; v <= READING_VARIANTS; v++) {
-    assert.ok(counts[v] > 3000 / READING_VARIANTS * 0.8, `variant ${v} underused: ${JSON.stringify(counts)}`);
+  for (let v = 1; v <= READING_VARIANTS; v++) assert.ok(counts[v] > 3000 / READING_VARIANTS * 0.8, JSON.stringify(counts));
+  assert.ok([1, 2, 3].includes(nextVariant(undefined)), 'handles missing history');
+  assert.ok([1, 2, 3].includes(nextVariant(null, () => 0.999999)), 'handles rand near 1');
+});
+
+check('normalizeVariant: bad, missing or legacy values mean variant 1', () => {
+  for (const bad of [undefined, null, '', 'abc', 0, -1, 4, 99, 1.5, NaN, {}, []]) {
+    assert.strictEqual(normalizeVariant(bad), 1, String(bad));
   }
+  assert.strictEqual(normalizeVariant('2'), 2);
+  assert.strictEqual(normalizeVariant(3), 3);
+});
+
+check('readerKey ignores case/space in the name and does not contain the raw data', () => {
+  assert.strictEqual(readerKey(' ADA ', '2000-01-01'), readerKey('ada', '2000-01-01'));
+  assert.notStrictEqual(readerKey('ada', '2000-01-01'), readerKey('ada', '2000-01-02'));
+  assert.ok(!/ada|2000/i.test(readerKey('ada', '2000-01-01')));
 });
 
 check('every sign has every variant: same structure, real length, distinct text', () => {

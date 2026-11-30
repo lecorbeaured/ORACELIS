@@ -24,7 +24,7 @@
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { rateLimit } = require('./_rateLimit');
-const { isValidBirthDate } = require('../js/nodes.js');
+const { isValidBirthDate, normalizeVariant } = require('../js/nodes.js');
 
 // Log mode on cold start (helps with debugging)
 const isTestMode = process.env.STRIPE_SECRET_KEY?.startsWith('sk_test');
@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { tier, name, dob, email, version } = req.body;
+    const { tier, name, dob, email, variant } = req.body;
 
     // Validate
     if (!tier || !PRICES[tier]) {
@@ -79,13 +79,13 @@ module.exports = async (req, res) => {
       }],
       mode: 'payment',
       success_url: `${baseUrl}/api/verify-payment?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${baseUrl}/reading.html?name=${encodeURIComponent(name)}&dob=${dob}&tier=free&v=${version}`,
+      cancel_url: `${baseUrl}/reading.html?name=${encodeURIComponent(name)}&dob=${dob}&tier=free&variant=${normalizeVariant(variant)}`,
       metadata: {
         tier: tier === 'upgrade' ? 'tier2' : tier,
         name,
         dob,
         email: email || '',
-        version: version || '1'
+        variant: String(normalizeVariant(variant))
       }
     });
 

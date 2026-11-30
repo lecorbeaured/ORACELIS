@@ -92,21 +92,48 @@ const signNames = {
 
 // Number of written variants per sign. Each sign has readings 1..N: variant 1
 // lives in js/nodeTemplates.js, variants 2..N in js/readings/<sign>-v<N>.js.
+// The variant is chosen once, when a reading is created (see openReading in
+// main.js), and then travels with the reading's token/link so the same link
+// always reopens the same text.
 const READING_VARIANTS = 3;
 
+/** Coerce anything to a valid variant number; missing/bad values mean variant 1. */
+function normalizeVariant(v) {
+  const n = parseInt(v, 10);
+  return Number.isInteger(n) && n >= 1 && n <= READING_VARIANTS ? n : 1;
+}
+
 /**
- * Pick a reading variant (1..READING_VARIANTS) from the person's name and
- * birth date. Deterministic on purpose: the same person always gets the same
- * text on every visit, upgrade and email link, with no value stored anywhere.
+ * Stable, non-reversible key for a reader (lower-cased name + birth date), so a
+ * device can remember which variants it has shown them without storing the raw
+ * name or date in localStorage.
  */
-function pickVariant(name, dob) {
+function readerKey(name, dob) {
   const seed = String(name || '').trim().toLowerCase() + '|' + String(dob || '');
   let h = 0x811c9dc5; // FNV-1a, 32-bit
   for (let i = 0; i < seed.length; i++) {
     h ^= seed.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
   }
-  return (h % READING_VARIANTS) + 1;
+  return h.toString(36);
+}
+
+/**
+ * Choose the variant for a NEW reading. `shownAt` maps variant -> time it was
+ * last shown to this reader on this device ({} if never). Picks the variant
+ * shown longest ago (never-shown first), so a returning reader gets a
+ * different text each time and sees all variants before any repeats. Ties are
+ * broken with `rand` (injectable for tests).
+ */
+function nextVariant(shownAt, rand) {
+  const seen = shownAt || {};
+  let best = [];
+  let oldest = Infinity;
+  for (let v = 1; v <= READING_VARIANTS; v++) {
+    const t = Number(seen[v]) || 0;
+    if (t < oldest) { oldest = t; best = [v]; } else if (t === oldest) { best.push(v); }
+  }
+  return best[Math.floor((rand || Math.random)() * best.length) % best.length];
 }
 
 const NODE_RANGE_START = nodeTransits[0][0];
@@ -148,5 +175,5 @@ function calculateNodes(birthDate) {
 
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { READING_VARIANTS, pickVariant, nodeTransits, oppositeSign, signNames, isValidBirthDate, calculateNodes, NODE_RANGE_START, NODE_RANGE_END };
+  module.exports = { READING_VARIANTS, normalizeVariant, readerKey, nextVariant, nodeTransits, oppositeSign, signNames, isValidBirthDate, calculateNodes, NODE_RANGE_START, NODE_RANGE_END };
 }

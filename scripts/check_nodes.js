@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+// Sanity checks for js/nodes.js. Run with `npm test`.
+//  1. The table is contiguous and runs the zodiac backward one sign at a time
+//     (a dropped or duplicated sign - the old table's bug - fails here).
+//  2. Interior rows last about 18 months (the node takes ~18.6 years / 12).
+//  3. Known anchors, and that bad input returns null instead of a guess.
+const assert = require('assert');
+const { nodeTransits, calculateNodes, isValidBirthDate, oppositeSign } = require('../js/nodes.js');
+
+const SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+const day = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
+let failures = 0;
+const check = (name, fn) => {
+  try { fn(); console.log('ok   ' + name); } catch (e) { failures++; console.log('FAIL ' + name + '\n     ' + e.message); }
+};
+
+check('rows are contiguous with no gaps or overlaps', () => {
+  for (let i = 1; i < nodeTransits.length; i++) {
+    assert.strictEqual(day(nodeTransits[i][0]) - day(nodeTransits[i - 1][1]), 1,
+      `gap/overlap between ${nodeTransits[i - 1][1]} and ${nodeTransits[i][0]}`);
+  }
+});
+
+check('each row moves back exactly one sign (no skipped or repeated sign)', () => {
+  for (let i = 1; i < nodeTransits.length; i++) {
+    const prev = SIGNS.indexOf(nodeTransits[i - 1][2]);
+    const cur = SIGNS.indexOf(nodeTransits[i][2]);
+    assert.ok(cur >= 0 && prev >= 0, `unknown sign in row ${i}`);
+    assert.strictEqual(cur, (prev + 11) % 12, `${nodeTransits[i - 1][2]} -> ${nodeTransits[i][2]} at ${nodeTransits[i][0]}`);
+  }
+});
+
+check('interior rows last 15-21 months (a 6-month row means a bad table)', () => {
+  for (let i = 1; i < nodeTransits.length - 1; i++) {
+    const days = day(nodeTransits[i][1]) - day(nodeTransits[i][0]) + 1;
+    assert.ok(days >= 450 && days <= 640, `${nodeTransits[i][0]}..${nodeTransits[i][1]} is ${days} days`);
+  }
+});
+
+check('known anchors (true node, published ingress dates)', () => {
+  const cases = {
+    '2000-01-01': 'leo', '2020-05-05': 'cancer', '2020-05-06': 'gemini', '2020-06-01': 'gemini',
+    '2022-06-01': 'taurus', '2024-06-01': 'aries', '2025-01-10': 'aries', '2025-01-12': 'pisces',
+    '2025-06-01': 'pisces', '2026-09-01': 'aquarius', '1990-03-15': 'aquarius', '1985-07-04': 'taurus'
+  };
+  for (const [dob, sign] of Object.entries(cases)) {
+    assert.strictEqual(calculateNodes(dob).northNode, sign, dob);
+  }
+});
+
+check('south node is the opposite sign', () => {
+  const n = calculateNodes('2025-06-01');
+  assert.strictEqual(n.southNode, oppositeSign[n.northNode]);
+  assert.strictEqual(n.southNodeDisplay, 'Virgo');
+});
+
+check('invalid or out-of-range input returns null, never a default sign', () => {
+  const today = '2026-11-30';
+  for (const bad of [undefined, null, '', 'abc', '2000-13-01', '2001-02-29', '2000-1-1', '1939-12-31', '2999-01-01', 20000101]) {
+    assert.strictEqual(calculateNodes(bad), null, String(bad));
+  }
+  assert.strictEqual(isValidBirthDate('2027-01-01', today), false, 'future date');
+  assert.strictEqual(isValidBirthDate('2026-11-30', today), true, 'today');
+  assert.strictEqual(isValidBirthDate('2000-02-29', today), true, 'leap day');
+  assert.strictEqual(isValidBirthDate('1940-01-01', today), true, 'range start');
+});
+
+check('reading templates are keyed by South node (theme matches North node path)', () => {
+  const vm = require('vm');
+  const fs = require('fs');
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(require('path').join(__dirname, '../js/nodeTemplates.js'), 'utf8') + ';this.getNodeReading = getNodeReading;', ctx);
+  // [birth date, expected North Node, expected title of the reading served]
+  const cases = [
+    ['2015-06-01', 'libra', "The Collaborator's Path"],     // N Libra: South Aries, learns partnership
+    ['2025-06-01', 'pisces', "The Mystic's Path"],          // N Pisces: South Virgo, learns faith
+    ['2000-01-01', 'leo', "The Creator's Path"],             // N Leo: South Aquarius, from the head to the heart
+  ];
+  for (const [dob, north, title] of cases) {
+    const n = calculateNodes(dob);
+    assert.strictEqual(n.northNode, north, dob);
+    assert.strictEqual(ctx.getNodeReading(n.southNode, 1).title, title, dob);
+  }
+  for (const sign of Object.keys(oppositeSign)) {
+    const r = ctx.getNodeReading(sign, 1);
+    assert.ok(r && r.pages.length > 0, 'no reading for ' + sign);
+  }
+});
+
+process.exit(failures ? 1 : 0);

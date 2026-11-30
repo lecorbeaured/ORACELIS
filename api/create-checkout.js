@@ -24,6 +24,7 @@
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { rateLimit } = require('./_rateLimit');
+const { isValidBirthDate } = require('../js/nodes.js');
 
 // Log mode on cold start (helps with debugging)
 const isTestMode = process.env.STRIPE_SECRET_KEY?.startsWith('sk_test');
@@ -58,6 +59,10 @@ module.exports = async (req, res) => {
     }
     if (!name || !dob) {
       return res.status(400).json({ error: 'Missing user data' });
+    }
+    // Don't take payment for a reading we can't generate.
+    if (!isValidBirthDate(dob)) {
+      return res.status(400).json({ error: 'Invalid date of birth' });
     }
 
     // Get the base URL for redirects

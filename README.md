@@ -66,7 +66,7 @@ oracelis/
 │   ├── main.js             # Landing page logic
 │   ├── readingPaginated.js # Reading navigation, tier gating, soft-preview teaser
 │   ├── nodeTemplates.js    # Reading content
-│   ├── nodes.js            # Profile calculator
+│   ├── nodes.js            # Node lookup table (generated) + birth-date validation
 │   ├── stripe.js           # Payment integration
 │   └── analytics.js        # GA4 tracking
 └── api/
@@ -90,6 +90,20 @@ oracelis/
 6. Payment success → `/api/verify-payment` verifies with Stripe, issues an access token
 7. Reading page verifies the token via `/api/verify-token` → unlocks paid content
 8. The reading is also emailed via Resend at every tier (free included); if `RESEND_AUDIENCE_ID` is set, the email is also added to that Resend Audience for follow-up marketing
+
+## Reading selection (North Node lookup)
+
+The birth date maps to a North Node sign via `nodeTransits` in `js/nodes.js` (true node, tropical zodiac, UTC days, 1940-01-01 to 2040-12-31). That table is generated, not hand-edited:
+
+```bash
+python3 scripts/gen_node_transits.py 1940-01-01 2040-12-31   # prints the table rows
+npm test                                                      # scripts/check_nodes.js
+```
+
+- An ingress date is the first day the true node reaches the new sign. It can differ by a few days from other published tables, and it dips back across the boundary for a few weeks at some ingresses.
+- `calculateNodes()` returns `null` for an invalid, out-of-range or future date. It never falls back to a default sign. `/api/create-reading-token` and `/api/create-checkout` reject such dates with a 400, and the landing form checks them client-side.
+- `nodeReadings` in `js/nodeTemplates.js` is keyed by the user's **South** node sign (the strength they already have). Each title names the North Node path they are growing toward. Look readings up with `getNodeReading(nodes.southNode, version)`.
+- `npm test` checks that the table is contiguous, steps back one sign at a time and has ~18-month rows, then checks anchor dates and the template pairing.
 
 ## Security
 

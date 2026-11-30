@@ -181,6 +181,9 @@ function handleFormSubmit(e) {
   let isValid = true;
   if (!firstName) { showError('firstName', 'Please enter your first name'); isValid = false; }
   if (!dateOfBirth) { showError('dateOfBirth', 'Please enter your date of birth'); isValid = false; }
+  else if (typeof isValidBirthDate === 'function' && !isValidBirthDate(dateOfBirth)) {
+    showError('dateOfBirth', 'Please enter a valid birth date (1940 or later, not in the future)'); isValid = false;
+  }
   if (!email) { showError('email', 'Please enter your email'); isValid = false; }
   else if (!isValidEmail(email)) { showError('email', 'Please enter a valid email'); isValid = false; }
   if (!isValid) return;

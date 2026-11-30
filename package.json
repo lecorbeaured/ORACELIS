@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vercel dev",
     "build": "echo 'No build step required'",
-    "start": "vercel dev"
+    "start": "vercel dev",
+    "test": "node scripts/check_nodes.js"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",

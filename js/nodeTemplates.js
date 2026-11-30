@@ -4351,6 +4351,9 @@ Ground. Build. Manifest.`
 // NODE READINGS OBJECT
 // =====================================================
 
+// KEYS ARE THE USER'S SOUTH NODE SIGN (their existing strength); each title
+// names the North Node path they are growing toward. Look up with
+// getNodeReading(calculateNodes(dob).southNode, version).
 const nodeReadings = {
   gemini: {
     title: "The Seeker of Direction",

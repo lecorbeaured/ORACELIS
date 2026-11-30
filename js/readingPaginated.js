@@ -134,8 +134,12 @@ function initializeReading(dob, version, email, token) {
   // Store node for email
   const nodeSign = nodes.northNode;
   
-  // Get reading content
-  const reading = getNodeReading(nodes.northNode, version);
+  // Get reading content. nodeReadings is keyed by the SOUTH node sign: each
+  // template opens with the strength the person already has (e.g. the
+  // "aries" template is the independent one learning to let others in,
+  // titled "The Collaborator's Path" = North Node Libra). Keying by
+  // northNode would show everyone the opposite theme.
+  const reading = getNodeReading(nodes.southNode, version);
   if (!reading || !reading.pages || reading.pages.length === 0) {
     const fallbackReading = getNodeReading('gemini', version);
     if (fallbackReading && fallbackReading.pages.length > 0) {

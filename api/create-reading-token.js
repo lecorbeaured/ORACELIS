@@ -10,6 +10,7 @@
 
 const { encodeToken, TOKEN_SECRET } = require('./_token');
 const { rateLimit } = require('./_rateLimit');
+const { isValidBirthDate } = require('../js/nodes.js');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -32,6 +33,11 @@ module.exports = async (req, res) => {
 
   if (!dob) {
     return res.status(400).json({ error: 'Missing date of birth' });
+  }
+  // Reject anything calculateNodes() would refuse, so a bad date never ends up
+  // inside a token that later fails to render a reading.
+  if (!isValidBirthDate(dob)) {
+    return res.status(400).json({ error: 'Invalid date of birth' });
   }
 
   const token = encodeToken({

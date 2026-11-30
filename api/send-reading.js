@@ -267,8 +267,8 @@ function generateEmailHTML(name, pages, tier, unlockUrl) {
             <td style="background: linear-gradient(135deg, rgba(212,165,116,0.1) 0%, rgba(10,10,18,0.9) 100%); border: 1px solid rgba(212,165,116,0.3); border-radius: 12px; padding: 30px;">
               <h2 style="color: #f5f5f7; font-size: 24px; font-weight: 300; margin: 0 0 10px;">Dear ${safeName},</h2>
               <p style="color: #c8c5d6; font-size: 16px; line-height: 1.8; margin: 0;">
-                Your soul reading has been prepared based on your unique cosmic blueprint.
-                Below is your personalized reading: <strong style="color: #d4a574;">${readingTitle}</strong>
+                Your soul reading has been prepared from your birth date.
+                Below is your reading: <strong style="color: #d4a574;">${readingTitle}</strong>
               </p>
             </td>
           </tr>

@@ -80,12 +80,16 @@ check('reading templates are keyed by South node (theme matches North node path)
   for (const [dob, north, title] of cases) {
     const n = calculateNodes(dob);
     assert.strictEqual(n.northNode, north, dob);
-    assert.strictEqual(ctx.getNodeReading(n.southNode, 1).title, title, dob);
+    assert.strictEqual(ctx.getNodeReading(n.southNode).title, title, dob);
   }
   for (const sign of Object.keys(oppositeSign)) {
-    const r = ctx.getNodeReading(sign, 1);
+    const r = ctx.getNodeReading(sign);
     assert.ok(r && r.pages.length > 0, 'no reading for ' + sign);
   }
+  // no silent fallback to another sign for an unknown key
+  const origError = console.error; console.error = () => {};
+  try { assert.strictEqual(ctx.getNodeReading('ophiuchus'), null); assert.strictEqual(ctx.getNodeReading(undefined), null); }
+  finally { console.error = origError; }
 });
 
 process.exit(failures ? 1 : 0);

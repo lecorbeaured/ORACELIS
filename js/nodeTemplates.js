@@ -333,7 +333,6 @@ Make it.`
 ];
 
 // Gemini V2 and V3 pages would be loaded from separate template files
-// For now, using V1 as fallback for all versions
 
 // =====================================================
 // SAGITTARIUS PROFILE - "The Communicator's Path"  
@@ -4353,106 +4352,72 @@ Ground. Build. Manifest.`
 
 // KEYS ARE THE USER'S SOUTH NODE SIGN (their existing strength); each title
 // names the North Node path they are growing toward. Look up with
-// getNodeReading(calculateNodes(dob).southNode, version).
+// getNodeReading(calculateNodes(dob).southNode).
 const nodeReadings = {
   gemini: {
     title: "The Seeker of Direction",
-    v1: { pages: geminiV1Pages },
-    v2: { pages: geminiV1Pages }, // Using V1 as fallback - full V2/V3 in separate files
-    v3: { pages: geminiV1Pages }
+    pages: geminiV1Pages
   },
   
   sagittarius: {
     title: "The Communicator's Path",
-    v1: { pages: sagittariusV1Pages },
-    v2: { pages: sagittariusV1Pages },
-    v3: { pages: sagittariusV1Pages }
+    pages: sagittariusV1Pages
   },
   
-  // Remaining profiles - fallback to Gemini until implemented
   taurus: { 
     title: "The Transformer's Path",
-    v1: { pages: taurusV1Pages },
-    v2: { pages: taurusV1Pages },
-    v3: { pages: taurusV1Pages }
+    pages: taurusV1Pages
   },
   aries: { 
     title: "The Collaborator's Path",
-    v1: { pages: ariesV1Pages },
-    v2: { pages: ariesV1Pages },
-    v3: { pages: ariesV1Pages }
+    pages: ariesV1Pages
   },
   cancer: { 
     title: "The Achiever's Path",
-    v1: { pages: cancerV1Pages },
-    v2: { pages: cancerV1Pages },
-    v3: { pages: cancerV1Pages }
+    pages: cancerV1Pages
   },
   leo: { 
     title: "The Visionary's Path",
-    v1: { pages: leoV1Pages },
-    v2: { pages: leoV1Pages },
-    v3: { pages: leoV1Pages }
+    pages: leoV1Pages
   },
   virgo: { 
     title: "The Mystic's Path",
-    v1: { pages: virgoV1Pages },
-    v2: { pages: virgoV1Pages },
-    v3: { pages: virgoV1Pages }
+    pages: virgoV1Pages
   },
   libra: { 
     title: "The Self-Trust Path",
-    v1: { pages: libraV1Pages },
-    v2: { pages: libraV1Pages },
-    v3: { pages: libraV1Pages }
+    pages: libraV1Pages
   },
   scorpio: { 
     title: "The Stabilizer's Path",
-    v1: { pages: scorpioV1Pages },
-    v2: { pages: scorpioV1Pages },
-    v3: { pages: scorpioV1Pages }
+    pages: scorpioV1Pages
   },
   capricorn: { 
     title: "The Nurturer's Path",
-    v1: { pages: capricornV1Pages },
-    v2: { pages: capricornV1Pages },
-    v3: { pages: capricornV1Pages }
+    pages: capricornV1Pages
   },
   aquarius: { 
     title: "The Creator's Path",
-    v1: { pages: aquariusV1Pages },
-    v2: { pages: aquariusV1Pages },
-    v3: { pages: aquariusV1Pages }
+    pages: aquariusV1Pages
   },
   pisces: { 
     title: "The Healer's Path",
-    v1: { pages: piscesV1Pages },
-    v2: { pages: piscesV1Pages },
-    v3: { pages: piscesV1Pages }
+    pages: piscesV1Pages
   }
 };
 
 
 /**
- * Get reading for a specific profile and version
+ * Get the reading for a sign key (the user's SOUTH node sign).
+ * Returns { title, pages }, or null - with a console error - if the key is
+ * unknown or has no content. It deliberately does NOT fall back to another
+ * sign: serving the wrong reading silently is worse than showing an error.
  */
-function getNodeReading(nodeKey, version) {
+function getNodeReading(nodeKey) {
   const node = nodeReadings[nodeKey];
-  if (!node) return null;
-  
-  const v = 'v' + version;
-  const reading = node[v]?.pages?.length > 0 ? node[v] : node.v1;
-  
-  // If this profile has no content, fall back to gemini
-  if (!reading.pages || reading.pages.length === 0) {
-    return {
-      title: nodeReadings.gemini.title,
-      pages: nodeReadings.gemini.v1.pages
-    };
+  if (!node || !Array.isArray(node.pages) || node.pages.length === 0) {
+    console.error('No reading content for sign key:', nodeKey);
+    return null;
   }
-  
-  return {
-    title: node.title,
-    pages: reading.pages
-  };
+  return { title: node.title, pages: node.pages };
 }

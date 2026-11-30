@@ -127,9 +127,6 @@ function calculateNodes(birthDate) {
   return null;
 }
 
-function getRandomVersion() {
-  return Math.floor(Math.random() * 3) + 1;
-}
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { nodeTransits, oppositeSign, signNames, isValidBirthDate, calculateNodes, NODE_RANGE_START, NODE_RANGE_END };

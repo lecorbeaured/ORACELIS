@@ -315,7 +315,6 @@ function hideTimer() {
 async function openReading() {
   const data = window.pendingReadingData;
   if (!data) return;
-  const version = Math.floor(Math.random() * 3) + 1;
 
   // Get an opaque, encrypted token for this reading rather than putting the
   // name/DOB/email straight in the URL — a raw-param link sits in browser
@@ -328,8 +327,7 @@ async function openReading() {
       body: JSON.stringify({
         name: data.firstName,
         dob: data.dateOfBirth,
-        email: data.email,
-        version
+        email: data.email
       })
     });
     const result = await response.json();
@@ -347,8 +345,7 @@ async function openReading() {
       name: data.firstName,
       dob: data.dateOfBirth,
       email: data.email,
-      tier: 'free',
-      v: version
+      tier: 'free'
     });
     url = `reading.html?${params}`;
   }

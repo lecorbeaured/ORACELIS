@@ -85,15 +85,14 @@ async function loadReading() {
         userTier = data.tier || 'free';
         const dob = data.dob;
         const email = data.email || null;
-        const version = parseInt(data.version) || getRandomVersion();
         
         // Store for potential upgrades
-        window.readingUserData = { name: userName, dob, email, version };
+        window.readingUserData = { name: userName, dob, email };
 
         // One-time Purchase event if this load follows a Stripe payment
         firePurchaseEvent(params, userTier);
 
-        return initializeReading(dob, version, email, token);
+        return initializeReading(dob, email, token);
       }
     } catch (e) {
       console.error('Token verification failed:', e);
@@ -105,20 +104,19 @@ async function loadReading() {
   const dob = params.get('dob');
   const email = params.get('email');
   userTier = params.get('tier') || 'free';
-  const version = parseInt(params.get('v')) || getRandomVersion();
   
   // Store for potential upgrades
-  window.readingUserData = { name: userName, dob, version, email };
+  window.readingUserData = { name: userName, dob, email };
   
   if (!dob) {
     showError('Missing birth date');
     return;
   }
   
-  initializeReading(dob, version, email, null);
+  initializeReading(dob, email, null);
 }
 
-function initializeReading(dob, version, email, token) {
+function initializeReading(dob, email, token) {
   if (!dob) {
     showError('Missing birth date');
     return;
@@ -139,18 +137,12 @@ function initializeReading(dob, version, email, token) {
   // "aries" template is the independent one learning to let others in,
   // titled "The Collaborator's Path" = North Node Libra). Keying by
   // northNode would show everyone the opposite theme.
-  const reading = getNodeReading(nodes.southNode, version);
-  if (!reading || !reading.pages || reading.pages.length === 0) {
-    const fallbackReading = getNodeReading('gemini', version);
-    if (fallbackReading && fallbackReading.pages.length > 0) {
-      pages = fallbackReading.pages;
-    } else {
-      showError('Reading not available');
-      return;
-    }
-  } else {
-    pages = reading.pages;
+  const reading = getNodeReading(nodes.southNode);
+  if (!reading) {
+    showError('Reading not available');
+    return;
   }
+  pages = reading.pages;
   
   // Personalize content. userName came from a URL param or a Stripe
   // metadata field, both attacker-influenceable, so it's escaped before
@@ -194,11 +186,11 @@ function initializeReading(dob, version, email, token) {
 
   // Send reading to email (all tiers, in background)
   if (email) {
-    sendReadingToEmail(email, dob, nodeSign, userTier, version, token);
+    sendReadingToEmail(email, dob, nodeSign, userTier, token);
   }
 }
 
-async function sendReadingToEmail(email, dob, nodeSign, tier, version, token) {
+async function sendReadingToEmail(email, dob, nodeSign, tier, token) {
   try {
     // Collect pages based on tier
     let accessiblePages;
@@ -226,7 +218,6 @@ async function sendReadingToEmail(email, dob, nodeSign, tier, version, token) {
         email,
         dob,
         tier,
-        version,
         token: token || undefined,
         pages: emailPages,
         nodeSign: nodeSign.charAt(0).toUpperCase() + nodeSign.slice(1)

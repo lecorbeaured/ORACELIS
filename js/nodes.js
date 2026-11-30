@@ -90,6 +90,25 @@ const signNames = {
   sagittarius: 'Sagittarius', capricorn: 'Capricorn', aquarius: 'Aquarius', pisces: 'Pisces'
 };
 
+// Number of written variants per sign. Each sign has readings 1..N: variant 1
+// lives in js/nodeTemplates.js, variants 2..N in js/readings/<sign>-v<N>.js.
+const READING_VARIANTS = 3;
+
+/**
+ * Pick a reading variant (1..READING_VARIANTS) from the person's name and
+ * birth date. Deterministic on purpose: the same person always gets the same
+ * text on every visit, upgrade and email link, with no value stored anywhere.
+ */
+function pickVariant(name, dob) {
+  const seed = String(name || '').trim().toLowerCase() + '|' + String(dob || '');
+  let h = 0x811c9dc5; // FNV-1a, 32-bit
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return (h % READING_VARIANTS) + 1;
+}
+
 const NODE_RANGE_START = nodeTransits[0][0];
 const NODE_RANGE_END = nodeTransits[nodeTransits.length - 1][1];
 
@@ -129,5 +148,5 @@ function calculateNodes(birthDate) {
 
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { nodeTransits, oppositeSign, signNames, isValidBirthDate, calculateNodes, NODE_RANGE_START, NODE_RANGE_END };
+  module.exports = { READING_VARIANTS, pickVariant, nodeTransits, oppositeSign, signNames, isValidBirthDate, calculateNodes, NODE_RANGE_START, NODE_RANGE_END };
 }

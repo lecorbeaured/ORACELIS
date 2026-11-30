@@ -92,7 +92,7 @@ async function loadReading() {
         // One-time Purchase event if this load follows a Stripe payment
         firePurchaseEvent(params, userTier);
 
-        return initializeReading(dob, email, token);
+        return await initializeReading(dob, email, token);
       }
     } catch (e) {
       console.error('Token verification failed:', e);
@@ -113,10 +113,10 @@ async function loadReading() {
     return;
   }
   
-  initializeReading(dob, email, null);
+  await initializeReading(dob, email, null);
 }
 
-function initializeReading(dob, email, token) {
+async function initializeReading(dob, email, token) {
   if (!dob) {
     showError('Missing birth date');
     return;
@@ -137,7 +137,10 @@ function initializeReading(dob, email, token) {
   // "aries" template is the independent one learning to let others in,
   // titled "The Collaborator's Path" = North Node Libra). Keying by
   // northNode would show everyone the opposite theme.
-  const reading = getNodeReading(nodes.southNode);
+  // Variant is derived from name + birth date, so it is stable across visits.
+  const variant = pickVariant(userName, dob);
+  const loaded = await loadReadingVariant(nodes.southNode, variant);
+  const reading = loaded ? getNodeReading(nodes.southNode, variant) : null;
   if (!reading) {
     showError('Reading not available');
     return;

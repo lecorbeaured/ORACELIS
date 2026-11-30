@@ -5,7 +5,7 @@
 //  2. Interior rows last about 18 months (the node takes ~18.6 years / 12).
 //  3. Known anchors, and that bad input returns null instead of a guess.
 const assert = require('assert');
-const { nodeTransits, calculateNodes, isValidBirthDate, oppositeSign } = require('../js/nodes.js');
+const { nodeTransits, calculateNodes, isValidBirthDate, oppositeSign, READING_VARIANTS, pickVariant } = require('../js/nodes.js');
 
 const SIGNS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
 const day = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
@@ -90,6 +90,58 @@ check('reading templates are keyed by South node (theme matches North node path)
   const origError = console.error; console.error = () => {};
   try { assert.strictEqual(ctx.getNodeReading('ophiuchus'), null); assert.strictEqual(ctx.getNodeReading(undefined), null); }
   finally { console.error = origError; }
+});
+
+check('pickVariant is deterministic, in range and roughly even', () => {
+  assert.strictEqual(pickVariant('Ada', '2000-01-01'), pickVariant(' ADA ', '2000-01-01'), 'case/space-insensitive name');
+  assert.strictEqual(pickVariant('Ada', '2000-01-01'), pickVariant('Ada', '2000-01-01'));
+  const counts = {};
+  for (let i = 0; i < 3000; i++) {
+    const v = pickVariant('name' + i, '1990-01-' + String(1 + (i % 28)).padStart(2, '0'));
+    assert.ok(Number.isInteger(v) && v >= 1 && v <= READING_VARIANTS, 'out of range: ' + v);
+    counts[v] = (counts[v] || 0) + 1;
+  }
+  for (let v = 1; v <= READING_VARIANTS; v++) {
+    assert.ok(counts[v] > 3000 / READING_VARIANTS * 0.8, `variant ${v} underused: ${JSON.stringify(counts)}`);
+  }
+});
+
+check('every sign has every variant: same structure, real length, distinct text', () => {
+  const vm = require('vm');
+  const fs = require('fs');
+  const path = require('path');
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/nodeTemplates.js'), 'utf8') + ';this.nodeReadings = nodeReadings; this.nodeVariants = nodeVariants; this.getNodeReading = getNodeReading;', ctx);
+  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  const problems = [];
+  for (const sign of Object.keys(oppositeSign)) {
+    for (let v = 2; v <= READING_VARIANTS; v++) {
+      const file = path.join(__dirname, '../js/readings/' + sign + '-v' + v + '.js');
+      if (!fs.existsSync(file)) { problems.push('missing ' + sign + '-v' + v); continue; }
+      vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+    }
+    const base = ctx.getNodeReading(sign, 1);
+    for (let v = 2; v <= READING_VARIANTS; v++) {
+      const r = ctx.nodeVariants[sign] && ctx.nodeVariants[sign][v];
+      const id = sign + '-v' + v;
+      if (!r) { if (fs.existsSync(path.join(__dirname, '../js/readings/' + id + '.js'))) problems.push(id + ' did not register'); continue; }
+      if (r.length !== base.pages.length) { problems.push(id + ' has ' + r.length + ' pages'); continue; }
+      r.forEach((p, i) => {
+        if (p.title !== base.pages[i].title || p.tier !== base.pages[i].tier) problems.push(`${id} page ${i + 1} title/tier differs from v1`);
+        if (words(p.content) < 190) problems.push(`${id} page ${i + 1} too short (${words(p.content)} words)`);
+        if (/[`]|\$\{/.test(p.content)) problems.push(`${id} page ${i + 1} has backtick or template syntax`);
+        if (p.content === base.pages[i].content) problems.push(`${id} page ${i + 1} identical to v1`);
+      });
+      if (!r[0].content.includes('{NAME}') || !r[r.length - 1].content.includes('{NAME}')) problems.push(id + ' missing {NAME}');
+      if (words(r.map((p) => p.content).join(' ')) < 1800) problems.push(id + ' total under 1800 words');
+      for (let w = v + 1; w <= READING_VARIANTS; w++) {
+        const o = ctx.nodeVariants[sign] && ctx.nodeVariants[sign][w];
+        if (o && o[0].content === r[0].content) problems.push(`${id} and v${w} share page 1`);
+      }
+    }
+  }
+  assert.strictEqual(problems.length, 0, problems.length + ' problem(s):\n     ' + problems.slice(0, 12).join('\n     ') + (problems.length > 12 ? '\n     ...' : ''));
 });
 
 process.exit(failures ? 1 : 0);

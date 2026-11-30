@@ -4407,17 +4407,43 @@ const nodeReadings = {
 };
 
 
+// Variants 2..N are loaded on demand from js/readings/<sign>-v<N>.js; each
+// file calls registerReading(sign, version, pages). Variant 1 is nodeReadings.
+const nodeVariants = {};
+
+function registerReading(sign, version, pages) {
+  if (!nodeVariants[sign]) nodeVariants[sign] = {};
+  nodeVariants[sign][version] = pages;
+}
+
 /**
- * Get the reading for a sign key (the user's SOUTH node sign).
- * Returns { title, pages }, or null - with a console error - if the key is
- * unknown or has no content. It deliberately does NOT fall back to another
- * sign: serving the wrong reading silently is worse than showing an error.
+ * Get the reading for a sign key (the user's SOUTH node sign) and variant.
+ * Returns { title, pages }, or null - with a console error - if the sign is
+ * unknown or that variant is missing or empty. It deliberately does NOT fall
+ * back to another sign or variant: serving a different reading than the one
+ * chosen is worse than showing an error. Variant 2+ must be loaded first
+ * (see loadReadingVariant).
  */
-function getNodeReading(nodeKey) {
+function getNodeReading(nodeKey, variant) {
   const node = nodeReadings[nodeKey];
-  if (!node || !Array.isArray(node.pages) || node.pages.length === 0) {
-    console.error('No reading content for sign key:', nodeKey);
+  const v = variant || 1;
+  const pages = v === 1 ? (node && node.pages) : (nodeVariants[nodeKey] && nodeVariants[nodeKey][v]);
+  if (!node || !Array.isArray(pages) || pages.length === 0) {
+    console.error('No reading content for', nodeKey, 'variant', v);
     return null;
   }
-  return { title: node.title, pages: node.pages };
+  return { title: node.title, pages: pages };
+}
+
+/** Make sure a variant's content is available. Resolves true/false, never throws. */
+function loadReadingVariant(nodeKey, variant) {
+  const v = variant || 1;
+  if (v === 1 || (nodeVariants[nodeKey] && nodeVariants[nodeKey][v])) return Promise.resolve(true);
+  return new Promise(function (resolve) {
+    const el = document.createElement('script');
+    el.src = 'js/readings/' + encodeURIComponent(nodeKey) + '-v' + v + '.js';
+    el.onload = function () { resolve(!!(nodeVariants[nodeKey] && nodeVariants[nodeKey][v])); };
+    el.onerror = function () { resolve(false); };
+    document.head.appendChild(el);
+  });
 }

@@ -65,7 +65,8 @@ oracelis/
 ├── js/
 │   ├── main.js             # Landing page logic
 │   ├── readingPaginated.js # Reading navigation, tier gating, soft-preview teaser
-│   ├── nodeTemplates.js    # Reading content
+│   ├── nodeTemplates.js    # Reading content (variant 1) + variant loader
+│   ├── readings/           # Variants 2-3 per sign, loaded on demand
 │   ├── nodes.js            # Node lookup table (generated) + birth-date validation
 │   ├── stripe.js           # Payment integration
 │   └── analytics.js        # GA4 tracking
@@ -103,6 +104,8 @@ npm test                                                      # scripts/check_no
 - An ingress date is the first day the true node reaches the new sign. It can differ by a few days from other published tables, and it dips back across the boundary for a few weeks at some ingresses.
 - `calculateNodes()` returns `null` for an invalid, out-of-range or future date. It never falls back to a default sign. `/api/create-reading-token` and `/api/create-checkout` reject such dates with a 400, and the landing form checks them client-side.
 - `nodeReadings` in `js/nodeTemplates.js` is keyed by the user's **South** node sign (the strength they already have). Each title names the North Node path they are growing toward. Look readings up with `getNodeReading(nodes.southNode, version)`.
+- **Variants:** each sign has `READING_VARIANTS` (3) written readings. Variant 1 lives in `js/nodeTemplates.js`; variants 2 and 3 live in `js/readings/<sign>-v<N>.js` (24 files, each calling `registerReading`) and are fetched on demand. `pickVariant(name, dob)` in `js/nodes.js` chooses one from a hash of the lower-cased name and birth date, so a person always gets the same text, with nothing stored or sent to the server. A legacy `version` field in old tokens or `?v=` links is ignored. If a variant file fails to load, the reading page shows an error rather than a different reading.
+- To add or change variants, keep the 8 pages and their titles/tiers identical to variant 1 (free ×2, tier1 ×4, tier2 ×2), use no backticks or `${` in the text, and run `npm test`.
 - `npm test` checks that the table is contiguous, steps back one sign at a time and has ~18-month rows, then checks anchor dates and the template pairing.
 
 ## Security

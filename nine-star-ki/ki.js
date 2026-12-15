@@ -3,11 +3,11 @@
 var TYPES={"1": {"name": "White Water", "el": "Water", "tag": "The adaptable listener", "line": "Number 1 is the quiet, deep thinker of the nine.", "url": "/nine-star-ki/1-white-water/"}, "2": {"name": "Black Earth", "el": "Soil", "tag": "The caretaker", "line": "Number 2 is the nurturer.", "url": "/nine-star-ki/2-black-earth/"}, "3": {"name": "Green Thunder", "el": "Wood", "tag": "The starter", "line": "Number 3 is the spark.", "url": "/nine-star-ki/3-green-thunder/"}, "4": {"name": "Green Wind", "el": "Wood", "tag": "The connector", "line": "Number 4 is the gentle wind that carries seeds and messages.", "url": "/nine-star-ki/4-green-wind/"}, "5": {"name": "Yellow Earth", "el": "Center", "tag": "The center of the circle", "line": "Number 5 sits at the center of the nine-number map.", "url": "/nine-star-ki/5-yellow-earth/"}, "6": {"name": "White Heaven", "el": "Metal", "tag": "The principled leader", "line": "Number 6 is heaven, the number of order, duty, and high standards.", "url": "/nine-star-ki/6-white-heaven/"}, "7": {"name": "Red Lake", "el": "Metal", "tag": "The joyful communicator", "line": "Number 7 is the lake: reflective on the surface, lively underneath.", "url": "/nine-star-ki/7-red-lake/"}, "8": {"name": "White Mountain", "el": "Earth", "tag": "The builder at the turning point", "line": "Number 8 is the mountain.", "url": "/nine-star-ki/8-white-mountain/"}, "9": {"name": "Purple Fire", "el": "Fire", "tag": "The visionary", "line": "Number 9 is fire: bright, visible, and inspiring.", "url": "/nine-star-ki/9-purple-fire/"}};
 function digitSum(n){return String(n).split("").reduce(function(a,b){return a+ +b},0)}
 function reduce(n){while(n>9){n=digitSum(n)}return n}
-function kiNumber(y,m,d,g){
+function kiNumber(y,m,d){
   var early=(m<2)||(m===2&&d<4);
   var eff=early?y-1:y;
   var s=reduce(digitSum(eff));
-  var k=g==="m"?reduce(11-s):reduce(s+4);
+  var k=reduce(11-s);
   return {k:k,eff:eff,early:early,s:s};
 }
 if(typeof module!=="undefined"&&module.exports){module.exports={kiNumber:kiNumber};}
@@ -20,13 +20,13 @@ if(form){
   $("m").innerHTML=MN.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join("");
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
-    var m=+$("m").value,d=+$("d").value,y=+$("y").value,g=document.querySelector('input[name=g]:checked').value;
+    var m=+$("m").value,d=+$("d").value,y=+$("y").value;
     var err=$("err");err.textContent="";
     if(!y||y<1900||y>2100){err.textContent="Enter a four digit year between 1900 and 2100.";return}
     if(!d||d<1||d>new Date(y,m,0).getDate()){err.textContent="Enter a valid day for that month.";return}
-    var r=kiNumber(y,m,d,g),t=TYPES[r.k];
+    var r=kiNumber(y,m,d),t=TYPES[r.k];
     var note=r.early?"Your birthday is before Feb 4, so the calculation uses "+r.eff+", the previous Ki year.":"Your birthday is on or after Feb 4, so the calculation uses "+r.eff+".";
-    var how=g==="m"?"Male: 11 minus "+r.s+(11-r.s>9?", reduced.":"."):"Female: "+r.s+" plus 4"+(r.s+4>9?", reduced.":".");
+    var how="11 minus "+r.s+(11-r.s>9?", reduced to "+r.k+".":", giving "+r.k+".");
     $("out").innerHTML='<section class="card res" aria-live="polite"><div class="big"><div class="num">'+r.k+'</div><div><h2 class="nm">'+esc(t.name)+'</h2><span class="chip">'+esc(t.el)+'</span></div></div><p>'+esc(t.tag)+'. '+esc(t.line)+'</p><p><a class="btn" href="'+esc(t.url)+'">Read the full '+esc(t.name)+' profile</a></p><p class="note">'+esc(note)+' Year digits reduce to '+r.s+'. '+esc(how)+'</p><p class="note">The exact cutoff is the solar new year (Feb 3 to 5). This tool uses Feb 4.</p></section>';
     $("out").scrollIntoView({behavior:"smooth",block:"start"});
   });

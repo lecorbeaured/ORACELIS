@@ -25,7 +25,7 @@ h3{font-size:1.1rem;margin:0 0 6px}
 .crumbs a{color:var(--mute)}
 .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
 form.calc{display:flex;flex-direction:column;gap:16px}
-.row{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:1.7fr 1fr 1.2fr;gap:10px}
 label,.lbl{font-size:.85rem;color:var(--mute);display:block;margin-bottom:6px}
 input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 10px;min-width:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -62,5 +62,11 @@ details p{margin:8px 0 0;color:var(--mute)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{margin:8px 0 0;font-size:.9rem;min-height:1.2em}
 .pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 0;flex-wrap:wrap}
+#report{scroll-margin-top:16px}
+.buy{border-color:var(--gold)}
+.buy .price{font-family:var(--display);font-size:2.2rem;color:var(--gold);line-height:1}
+.buy ul{margin:8px 0 14px;padding-left:20px}
+.buy form{display:flex;flex-direction:column;gap:12px}
+.cta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--mute);font-size:.85rem}
 footer p{margin:6px 0}

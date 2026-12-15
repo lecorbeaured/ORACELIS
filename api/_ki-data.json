@@ -1,0 +1,804 @@
+{
+ "types": {
+  "1": {
+   "name": "White Water",
+   "el": "Water",
+   "tag": "The adaptable listener",
+   "summary": "Number 1 is the quiet, deep thinker of the nine. Water finds a way around every obstacle, and people with this number tend to adapt, observe, and survive change that would stall others.",
+   "strengths": [
+    "Adaptability and resilience",
+    "Strong intuition",
+    "Good listener and discreet confidant"
+   ],
+   "challenges": [
+    "Overthinking and worry",
+    "Withdrawing when stressed",
+    "Difficulty asking for help"
+   ],
+   "work": "Research, writing, counseling, analysis, and roles where patience and discretion matter.",
+   "love": "Loyal and private. Needs a partner who allows silence without reading it as distance.",
+   "money": "Cautious and observant. Tends to save well but can freeze when a decision feels risky.",
+   "growth": "Share what you are thinking before it hardens into worry. Movement keeps water clear.",
+   "life": "Warming soups, dark beans, sea vegetables, and a calm evening routine fit the water theme.",
+   "core": [
+    "You move through life the way water does: finding the gap, adjusting to the container, and wearing down what cannot be moved by force. People often sense depth in you before you say anything, and you tend to notice moods, motives, and unspoken tension.",
+    "Your gift is patience paired with perception. Your risk is that depth turns inward. When life is loud, you may retreat into thought, and what began as reflection can become worry."
+   ],
+   "best": "Calm, perceptive, and quietly persuasive. People bring you their real problems.",
+   "stress": "Withdrawn, anxious, and stuck in loops of what-if.",
+   "careers": [
+    "Research and analysis",
+    "Writing and editing",
+    "Counseling and coaching",
+    "Investigation and compliance",
+    "Behind-the-scenes strategy"
+   ],
+   "money_tips": [
+    "Automate saving so fear cannot veto it.",
+    "Set a decision deadline so research does not become delay.",
+    "Keep one trusted person who reviews big choices with you."
+   ],
+   "love_needs": [
+    "Space to be quiet without it being read as distance",
+    "A partner who asks gentle questions",
+    "Honest talk before small worries grow"
+   ],
+   "rhythm": [
+    "Protect the first and last hour of the day for quiet.",
+    "Move your body near water or on a walk, since stillness stagnates you.",
+    "Write worries down, then close the notebook."
+   ],
+   "reflect": [
+    "What am I holding in because I think no one wants to hear it?",
+    "Where am I researching when I should be deciding?",
+    "Who could I let in this month?"
+   ],
+   "element": "Water"
+  },
+  "2": {
+   "name": "Black Earth",
+   "el": "Soil",
+   "tag": "The caretaker",
+   "summary": "Number 2 is the nurturer. Soil supports everything that grows from it, and people with this number often carry families, teams, and communities without being asked.",
+   "strengths": [
+    "Dependability and patience",
+    "Care for detail and people",
+    "Steady work ethic"
+   ],
+   "challenges": [
+    "Overwork and over-giving",
+    "Absorbing other people's problems",
+    "Self-doubt about being enough"
+   ],
+   "work": "Teaching, administration, healthcare support, operations, and any role that keeps a system running.",
+   "love": "Devoted and supportive. Needs to receive care, not only give it.",
+   "money": "Practical and careful. Often the one who keeps the household budget on track.",
+   "growth": "Set limits early. Rest is part of the work, not a reward for finishing it.",
+   "life": "Simple grains, root vegetables, and regular meals match the earth theme.",
+   "core": [
+    "You are the foundation others build on. Soil does not announce itself, yet nothing grows without it. You notice what needs doing and often do it before anyone asks.",
+    "Your strength is steady, practical care. The risk is that your own needs sit at the bottom of the list until your body or mood forces a reckoning."
+   ],
+   "best": "Warm, reliable, and wise about people. The calm center of a busy room.",
+   "stress": "Overcommitted, resentful, and quietly exhausted.",
+   "careers": [
+    "Teaching and training",
+    "Operations and administration",
+    "Healthcare support",
+    "Accounting and bookkeeping",
+    "Community and nonprofit work"
+   ],
+   "money_tips": [
+    "Charge fairly for work you tend to give away.",
+    "Build a buffer before you help others with theirs.",
+    "Review subscriptions and recurring costs quarterly."
+   ],
+   "love_needs": [
+    "Appreciation said out loud",
+    "A partner who shares the load without being asked",
+    "Permission to receive, not only give"
+   ],
+   "rhythm": [
+    "Eat at regular times and keep meals simple.",
+    "Schedule one hour a week that is only yours.",
+    "Practice saying a clear no with no explanation attached."
+   ],
+   "reflect": [
+    "What am I doing that no one asked me to do?",
+    "Where is my yes costing me?",
+    "What would I do if I were my own priority this month?"
+   ],
+   "element": "Earth"
+  },
+  "3": {
+   "name": "Green Thunder",
+   "el": "Wood",
+   "tag": "The starter",
+   "summary": "Number 3 is the spark. Thunder arrives suddenly and gets things moving, and people with this number often start projects, trends, and conversations that others follow.",
+   "strengths": [
+    "Initiative and drive",
+    "Courage to begin",
+    "Quick, honest expression"
+   ],
+   "challenges": [
+    "Impatience",
+    "Starting more than finishing",
+    "Speaking before thinking"
+   ],
+   "work": "Entrepreneurship, sales, media, performance, and fast-moving roles with visible results.",
+   "love": "Passionate and direct. Needs a partner who can keep pace without stifling the energy.",
+   "money": "Willing to take risks. Does best with a simple system that protects the downside.",
+   "growth": "Pair every launch with a finish line. Pause before the second idea arrives.",
+   "life": "Fresh greens, sprouts, and lighter cooking suit the wood theme.",
+   "core": [
+    "You are the spark that gets things moving. Thunder arrives first and asks questions later, and the world around you tends to wake up when you walk in with an idea.",
+    "Your gift is initiative: you start what others only discuss. Your challenge is staying power. Energy is easy to ignite and harder to ration."
+   ],
+   "best": "Energizing, brave, and honest. You make others believe it can be done.",
+   "stress": "Impatient, blunt, and scattered across too many beginnings.",
+   "careers": [
+    "Entrepreneurship and startups",
+    "Sales and business development",
+    "Media, music, and performance",
+    "Sports and fitness leadership",
+    "Product launches and events"
+   ],
+   "money_tips": [
+    "Cap each new venture with a loss limit before you start.",
+    "Pay yourself first, since income can arrive in bursts.",
+    "Finish one project before funding the next."
+   ],
+   "love_needs": [
+    "Honest, direct communication",
+    "Freedom without distance",
+    "A partner who enjoys your energy and still calls out the rough edges"
+   ],
+   "rhythm": [
+    "Start the day with movement.",
+    "Use a visible list with a finish line for each project.",
+    "Pause for a day before sending the heated message."
+   ],
+   "reflect": [
+    "What have I started that deserves a finish?",
+    "Where did speed cost me trust?",
+    "What would patience unlock this month?"
+   ],
+   "element": "Wood"
+  },
+  "4": {
+   "name": "Green Wind",
+   "el": "Wood",
+   "tag": "The connector",
+   "summary": "Number 4 is the gentle wind that carries seeds and messages. People with this number tend to be sociable, flexible, and good at bringing people and ideas together.",
+   "strengths": [
+    "Communication and diplomacy",
+    "Flexibility",
+    "Wide network and curiosity"
+   ],
+   "challenges": [
+    "Indecision",
+    "Scattered focus",
+    "Avoiding hard conversations"
+   ],
+   "work": "Marketing, travel, consulting, trade, writing, and roles built on relationships.",
+   "love": "Warm and adaptable. Needs clear commitments to feel settled.",
+   "money": "Good at finding opportunities through people. Benefits from fixed rules for spending.",
+   "growth": "Choose a direction and stay with it long enough to see results.",
+   "life": "Leafy vegetables, varied whole grains, and light meals match the wind theme.",
+   "core": [
+    "You are the wind: you carry ideas, introductions, and moods from place to place. Your people skills are often your career, even when you do not call them that.",
+    "Your gift is connection and flexibility. Your challenge is commitment. With many doors open, choosing one can feel like a loss."
+   ],
+   "best": "Charming, adaptable, and trusted as a go-between.",
+   "stress": "Indecisive, over-accommodating, and spread thin.",
+   "careers": [
+    "Marketing and communications",
+    "Travel and hospitality",
+    "Consulting and recruiting",
+    "Import, export, and trade",
+    "Writing and public relations"
+   ],
+   "money_tips": [
+    "Turn your network into recurring revenue, not favors.",
+    "Write your spending rules down so mood does not set them.",
+    "Choose one main income stream and give it a full season."
+   ],
+   "love_needs": [
+    "Clear commitments and follow-through",
+    "Lively conversation",
+    "A partner who is patient with your need to think out loud"
+   ],
+   "rhythm": [
+    "Plan the week on one page and protect two focus blocks.",
+    "Say what you want first in conversations, not last.",
+    "Spend regular time outdoors to settle the mind."
+   ],
+   "reflect": [
+    "What decision am I avoiding by keeping options open?",
+    "Who needs a direct answer from me?",
+    "What would I commit to if I knew I could not fail?"
+   ],
+   "element": "Wood"
+  },
+  "5": {
+   "name": "Yellow Earth",
+   "el": "Center",
+   "tag": "The center of the circle",
+   "summary": "Number 5 sits at the center of the nine-number map. It is the strongest and most intense number, associated with leadership, magnetism, and dramatic cycles of rise and renewal.",
+   "strengths": [
+    "Natural authority",
+    "Strong will",
+    "Ability to rebuild after setbacks"
+   ],
+   "challenges": [
+    "Need for control",
+    "Extreme highs and lows",
+    "Difficulty delegating"
+   ],
+   "work": "Leadership, founding, politics, and any role where others look to you for direction.",
+   "love": "Intense and committed. Needs a partner who is secure and can speak plainly.",
+   "money": "Capable of large gains and large swings. Reserves and rules matter more than usual.",
+   "growth": "Lead by listening first. Let some things fall apart on purpose so others can step up.",
+   "life": "Balanced whole-food basics and moderation suit the center theme.",
+   "core": [
+    "You sit at the center of the nine, and life tends to treat you accordingly: intensely. Others look to you for direction whether or not you asked for the role.",
+    "Your gift is presence and the ability to rebuild after upheaval. The risk is control. When you try to hold everything together, the strain shows up in extremes."
+   ],
+   "best": "Magnetic, decisive, and able to turn a crisis into a new beginning.",
+   "stress": "Controlling, stubborn, and prone to all-or-nothing choices.",
+   "careers": [
+    "Executive leadership",
+    "Founding and turnaround work",
+    "Politics and public service",
+    "Large-scale project management",
+    "Crisis and change management"
+   ],
+   "money_tips": [
+    "Hold a larger-than-usual reserve for swings.",
+    "Delegate financial details to a trusted system.",
+    "Avoid big irreversible moves in emotional peaks."
+   ],
+   "love_needs": [
+    "A secure partner who is not intimidated",
+    "Plain, honest conversation",
+    "Room to be vulnerable without losing respect"
+   ],
+   "rhythm": [
+    "Keep a fixed daily routine as an anchor.",
+    "Schedule real rest before you are depleted.",
+    "Walk away from conflict for an hour before answering."
+   ],
+   "reflect": [
+    "What am I controlling that would work better if I let go?",
+    "Who have I not let help me?",
+    "What would a calm version of me decide?"
+   ],
+   "element": "Earth"
+  },
+  "6": {
+   "name": "White Heaven",
+   "el": "Metal",
+   "tag": "The principled leader",
+   "summary": "Number 6 is heaven, the number of order, duty, and high standards. People with this number tend to take responsibility seriously and are often given authority early.",
+   "strengths": [
+    "Discipline and integrity",
+    "Strategic thinking",
+    "Sense of responsibility"
+   ],
+   "challenges": [
+    "Perfectionism",
+    "Rigidity",
+    "Pride that blocks asking for help"
+   ],
+   "work": "Management, law, engineering, finance, and roles with structure and accountability.",
+   "love": "Loyal and protective. Needs to practice softness and admit mistakes.",
+   "money": "Disciplined and goal-driven. Strong at long-term planning.",
+   "growth": "Allow imperfect progress. Warmth builds more authority than pressure does.",
+   "life": "Clean, simple whole grains and a regular schedule fit the metal theme.",
+   "core": [
+    "You carry a natural sense of order and duty, and others tend to hand you responsibility early. Heaven sets the standard, and you hold yourself to it.",
+    "Your gift is integrity and long-range thinking. The risk is rigidity: when your standards harden into pride, people stop telling you the truth."
+   ],
+   "best": "Principled, capable, and quietly generous with your guidance.",
+   "stress": "Critical, perfectionist, and reluctant to ask for help.",
+   "careers": [
+    "Management and executive roles",
+    "Law and compliance",
+    "Engineering and architecture",
+    "Finance and investing",
+    "Government and institutional leadership"
+   ],
+   "money_tips": [
+    "Set long-term goals and automate progress toward them.",
+    "Reward progress, not only completion.",
+    "Avoid lending to prove generosity."
+   ],
+   "love_needs": [
+    "Respect and loyalty",
+    "A partner who can disagree without contempt",
+    "Opportunities to show softness safely"
+   ],
+   "rhythm": [
+    "Plan the week with realistic margins.",
+    "Take a real day off each week.",
+    "Praise someone specifically every day."
+   ],
+   "reflect": [
+    "Where is my standard serving me and where is it isolating me?",
+    "What mistake could I admit this week?",
+    "Who would benefit from my mentoring?"
+   ],
+   "element": "Metal"
+  },
+  "7": {
+   "name": "Red Lake",
+   "el": "Metal",
+   "tag": "The joyful communicator",
+   "summary": "Number 7 is the lake: reflective on the surface, lively underneath. People with this number are often charming, expressive, and drawn to pleasure, conversation, and good company.",
+   "strengths": [
+    "Charm and humor",
+    "Social skill",
+    "Knack for attracting opportunity"
+   ],
+   "challenges": [
+    "Overindulgence",
+    "Overspending",
+    "Gossip or exaggeration"
+   ],
+   "work": "Hospitality, entertainment, sales, finance, teaching, and roles that involve talking with people.",
+   "love": "Affectionate and fun. Needs depth as well as excitement.",
+   "money": "Often finds money easily and spends it just as easily. A savings rule helps.",
+   "growth": "Enjoy the good times with moderation. Follow words with action.",
+   "life": "Mindful treats, whole grains, and shared meals match the lake theme.",
+   "core": [
+    "You bring light to a room. The lake reflects the sky, and you tend to reflect people back to themselves in a way that makes them feel seen, amused, and welcome.",
+    "Your gift is charm and the ability to attract opportunity through people. The risk is that pleasure, spending, and talk run ahead of follow-through."
+   ],
+   "best": "Warm, funny, and magnetic, a natural host and negotiator.",
+   "stress": "Indulgent, scattered, and prone to saying more than you meant.",
+   "careers": [
+    "Hospitality and events",
+    "Sales and negotiation",
+    "Entertainment and content",
+    "Finance and banking",
+    "Teaching and public speaking"
+   ],
+   "money_tips": [
+    "Move savings out of sight on payday.",
+    "Set a monthly fun budget so joy has a lane.",
+    "Sleep on purchases above a set amount."
+   ],
+   "love_needs": [
+    "Affection, play, and laughter",
+    "Depth to match the fun",
+    "A partner who encourages without policing"
+   ],
+   "rhythm": [
+    "Keep one early night a week.",
+    "Pair every treat with a plan.",
+    "Use your voice on purpose: call a friend instead of venting online."
+   ],
+   "reflect": [
+    "Where does enjoyment cost me what I want more?",
+    "What promise have I not kept?",
+    "What do I want to be known for?"
+   ],
+   "element": "Metal"
+  },
+  "8": {
+   "name": "White Mountain",
+   "el": "Earth",
+   "tag": "The builder at the turning point",
+   "summary": "Number 8 is the mountain. It is steady, patient, and self-reliant, and it is also the number of change and turning points. Tradition says things build slowly for this number and then shift for good.",
+   "strengths": [
+    "Persistence and follow-through",
+    "Long-term planning",
+    "Calm authority in a crisis"
+   ],
+   "challenges": [
+    "Stubbornness",
+    "Holding on to things and grievances",
+    "Slow to start and slow to forgive"
+   ],
+   "work": "Real estate, finance, construction, management, inheritance and legacy work, anything that compounds over years.",
+   "love": "Loyal and protective but slow to open. Needs a partner who gives space and does not push for fast change.",
+   "money": "Natural accumulator. The risk is holding too tightly when it is time to move.",
+   "growth": "Practice flexibility on small things so large changes feel less like earthquakes. Let go of what is finished.",
+   "life": "Grounding root vegetables, whole grains, and consistent routines fit the earth theme.",
+   "core": [
+    "You are the mountain: slow to move, hard to knock over, and the place others come to for perspective. Your life often builds in layers, one steady decision on top of another.",
+    "In this tradition the 8 is also the number of change. Long stretches of stability can end suddenly in a turning point, and what follows tends to be lasting. Your gift is to hold steady through it and begin again with clarity."
+   ],
+   "best": "Dependable, wise about the long game, and calm when others panic.",
+   "stress": "Stubborn, guarded, and attached to what no longer works.",
+   "careers": [
+    "Real estate and property",
+    "Finance and wealth building",
+    "Construction and development",
+    "Management and operations",
+    "Legacy, estate, and inheritance work"
+   ],
+   "money_tips": [
+    "Build assets that compound, then review them yearly.",
+    "Practice letting go of positions that stopped working.",
+    "Keep one flexible fund for opportunity."
+   ],
+   "love_needs": [
+    "Loyalty and consistency",
+    "Time to open up at your own pace",
+    "A partner who does not push for fast change"
+   ],
+   "rhythm": [
+    "Keep a steady daily routine and change one small thing each month.",
+    "Spend time on elevated ground, in nature or on a long walk.",
+    "Clear a drawer, a folder, or a shelf every week."
+   ],
+   "reflect": [
+    "What am I holding that has already ended?",
+    "Where could flexibility make my position stronger?",
+    "What am I building that will outlast me?"
+   ],
+   "element": "Earth"
+  },
+  "9": {
+   "name": "Purple Fire",
+   "el": "Fire",
+   "tag": "The visionary",
+   "summary": "Number 9 is fire: bright, visible, and inspiring. People with this number often see the big picture, draw attention, and carry strong passion for their ideas.",
+   "strengths": [
+    "Vision and inspiration",
+    "Passion and charisma",
+    "Quick insight"
+   ],
+   "challenges": [
+    "Burnout",
+    "Intensity and impatience",
+    "Pride and sensitivity to criticism"
+   ],
+   "work": "Creative fields, public speaking, media, teaching, branding, and roles that put ideas on stage.",
+   "love": "Passionate and expressive. Needs a partner who can stay steady when emotions run high.",
+   "money": "Strong at vision, weaker at maintenance. Delegate the details and automate savings.",
+   "growth": "Schedule real rest. A fire that is fed evenly lasts longer than one that flares.",
+   "life": "Cooling vegetables, hydration, and moderate stimulants match the fire theme.",
+   "core": [
+    "You are the flame: bright, visible, and hard to ignore. You see the big picture quickly and carry strong feelings about what could be.",
+    "Your gift is vision and the ability to inspire. The risk is burnout. Fire needs fuel and air, and without rest it leaps and then dies down."
+   ],
+   "best": "Inspiring, creative, and generous with your enthusiasm.",
+   "stress": "Reactive, proud, and prone to burning out.",
+   "careers": [
+    "Creative direction and the arts",
+    "Public speaking and teaching",
+    "Branding and media",
+    "Entrepreneurship and vision-led roles",
+    "Coaching and spiritual work"
+   ],
+   "money_tips": [
+    "Delegate or automate the details.",
+    "Keep a separate account for taxes and slow seasons.",
+    "Invest in what you can maintain, not only what excites you."
+   ],
+   "love_needs": [
+    "Passion and appreciation",
+    "A steady partner who stays calm in heat",
+    "Honest feedback delivered kindly"
+   ],
+   "rhythm": [
+    "Schedule recovery as seriously as work.",
+    "Hydrate, and watch caffeine in busy seasons.",
+    "Spend one hour a day with no screen and no audience."
+   ],
+   "reflect": [
+    "What am I doing for applause and what am I doing for meaning?",
+    "Where do I need to cool down?",
+    "What would sustainable passion look like?"
+   ],
+   "element": "Fire"
+  }
+ },
+ "yearStar": {
+  "1": {
+   "title": "Year of Stillness and Depth",
+   "el": "Water",
+   "summary": "A quieter year suited to reflection, rest, and planning. Progress happens beneath the surface.",
+   "opp": [
+    "Deep learning and research",
+    "Quiet networking and trusted conversations",
+    "Rest that restores energy"
+   ],
+   "caution": [
+    "Isolation",
+    "Worry and overthinking",
+    "Letting projects stagnate"
+   ],
+   "advice": "Plan carefully, protect your energy, and stay in touch with people even when you feel like withdrawing."
+  },
+  "2": {
+   "title": "Year of Groundwork",
+   "el": "Earth",
+   "summary": "A year for patient, practical work and partnerships. Small consistent steps matter more than big moves.",
+   "opp": [
+    "Building habits and systems",
+    "Partnerships and collaboration",
+    "Support from mentors and family"
+   ],
+   "caution": [
+    "Overcommitting to others",
+    "Indecision",
+    "Quietly resenting your workload"
+   ],
+   "advice": "Lay foundations, ask for help, and keep your commitments realistic."
+  },
+  "3": {
+   "title": "Year of Action",
+   "el": "Wood",
+   "summary": "An energetic year that favors starting, speaking up, and moving fast.",
+   "opp": [
+    "New projects and launches",
+    "Visibility and bold decisions",
+    "Physical energy and momentum"
+   ],
+   "caution": [
+    "Impatience and conflict",
+    "Overreaching",
+    "Starting more than you can finish"
+   ],
+   "advice": "Move, but pick a few priorities. Speed works best when it has a direction."
+  },
+  "4": {
+   "title": "Year of Growth and Connection",
+   "el": "Wood",
+   "summary": "A year of relationships, travel, trade, and reputation. Things grow through contact with other people.",
+   "opp": [
+    "Networking and collaboration",
+    "Travel and expansion",
+    "Growing your reputation"
+   ],
+   "caution": [
+    "Scattered focus",
+    "Uncertain commitments",
+    "Saying yes too easily"
+   ],
+   "advice": "Say yes to a few connections and follow through. Consistency builds the reputation."
+  },
+  "5": {
+   "title": "Year of the Turning Point",
+   "el": "Earth",
+   "summary": "An intense year associated with big shifts and tested leadership. It rewards humility, simplicity, and reserves.",
+   "opp": [
+    "Clearing out what no longer works",
+    "Rebuilding on a stronger base",
+    "Learning where your real authority lies"
+   ],
+   "caution": [
+    "Control and rigidity",
+    "Extreme or rash decisions",
+    "Overextending financially"
+   ],
+   "advice": "Simplify, keep reserves, and avoid forcing outcomes. Slow, honest moves beat dramatic ones."
+  },
+  "6": {
+   "title": "Year of Responsibility",
+   "el": "Metal",
+   "summary": "A year of authority, achievement, and planning. Mentors and structure help.",
+   "opp": [
+    "Leadership roles",
+    "Long-term planning and investment",
+    "Recognition for steady work"
+   ],
+   "caution": [
+    "Pride and perfectionism",
+    "Overwork",
+    "Rigidity with people close to you"
+   ],
+   "advice": "Lead by example, plan with margin, and stay approachable."
+  },
+  "7": {
+   "title": "Year of Reward and Enjoyment",
+   "el": "Metal",
+   "summary": "A sociable, income-friendly year when enjoyment and effort can meet.",
+   "opp": [
+    "Income growth and negotiation",
+    "Social life and celebration",
+    "Creative and expressive projects"
+   ],
+   "caution": [
+    "Overspending",
+    "Indulgence",
+    "Gossip and loose talk"
+   ],
+   "advice": "Enjoy it, but save a fixed share of anything that comes in."
+  },
+  "8": {
+   "title": "Year of Change",
+   "el": "Earth",
+   "summary": "A year of transitions, endings, and fresh starts, with a focus on property, inheritance, and what you keep or release.",
+   "opp": [
+    "Clearing and restructuring",
+    "Property and long-term assets",
+    "A lasting change of direction"
+   ],
+   "caution": [
+    "Stubbornly holding on",
+    "Sudden moves with no plan",
+    "Resisting what is already ending"
+   ],
+   "advice": "Let go of what is finished, move deliberately, and build the new thing on solid ground."
+  },
+  "9": {
+   "title": "Year of Visibility",
+   "el": "Fire",
+   "summary": "A year of recognition, culmination, and putting ideas on stage.",
+   "opp": [
+    "Visibility and public recognition",
+    "Completing long projects",
+    "Creative breakthroughs"
+   ],
+   "caution": [
+    "Burnout",
+    "Ego and sensitivity to criticism",
+    "Exposure without preparation"
+   ],
+   "advice": "Share your work, finish what you started, and protect your rest."
+  }
+ },
+ "relation": {
+  "same": "The year's energy matches your own element, so your traits are amplified. Strengths and habits show up more strongly, for better and for worse.",
+  "supports": "The year's element feeds yours. Expect more support, momentum, and ease than usual, so use it.",
+  "drains": "Your element feeds the year's element. You may give more than you get, so protect your energy and set limits.",
+  "pressure": "The year's element controls yours. It can feel like pressure or friction, which is useful for growth when you stay flexible and avoid forcing outcomes.",
+  "mastery": "Your element controls the year's element. Effort tends to pay off, and you can shape events, as long as you do not push too hard."
+ },
+ "areas": {
+  "1": [
+   "Plan, research, and prepare. Avoid forcing launches.",
+   "Save and consolidate. Avoid speculative bets.",
+   "Quality time and honest, quiet conversation.",
+   "Prioritize sleep, rest, and gentle movement."
+  ],
+  "2": [
+   "Build systems and finish the details.",
+   "Steady saving and careful budgeting pay off.",
+   "Practical support and shared routines deepen bonds.",
+   "Keep regular meals and routines."
+  ],
+  "3": [
+   "Launch, pitch, and take initiative.",
+   "Opportunities appear. Cap your risk.",
+   "Be direct and avoid arguments sparked by haste.",
+   "Burn energy with exercise, but avoid overexertion."
+  ],
+  "4": [
+   "Network, travel, and expand your reach.",
+   "Income grows through relationships. Track spending.",
+   "Good for meeting people. Commit clearly.",
+   "Get fresh air and limit scattered schedules."
+  ],
+  "5": [
+   "Simplify and protect what matters. Avoid overextending.",
+   "Hold reserves and avoid big irreversible bets.",
+   "Stay patient and avoid control struggles.",
+   "Watch stress and rest before you hit a wall."
+  ],
+  "6": [
+   "Step into leadership and long-range planning.",
+   "Invest steadily and plan for the long term.",
+   "Show warmth, not only duty.",
+   "Do not overwork. Schedule real days off."
+  ],
+  "7": [
+   "Negotiate, sell, and be visible in good company.",
+   "Income can rise. Save a fixed share.",
+   "Enjoy affection and fun. Choose honesty over charm.",
+   "Enjoy in moderation and watch late nights."
+  ],
+  "8": [
+   "Restructure, clear, and begin something new.",
+   "A good year to review property and long-term assets.",
+   "Release old grievances and let relationships change shape.",
+   "Declutter body and home. Keep routines steady."
+  ],
+  "9": [
+   "Show your work and complete big projects.",
+   "Recognition can bring income. Set aside slow-season funds.",
+   "Passion runs high. Stay steady in conflict.",
+   "Cool down, hydrate, and schedule recovery."
+  ]
+ },
+ "monthNote": {
+  "1": "Rest, reflect, plan quietly.",
+  "2": "Steady work. Give and accept support.",
+  "3": "Start things, speak up, move.",
+  "4": "Connect, travel, follow up.",
+  "5": "Intense shifts. Simplify and keep reserves.",
+  "6": "Lead, plan, take responsibility.",
+  "7": "Enjoy, earn, socialize in moderation.",
+  "8": "Change and clearing. Let go of the finished.",
+  "9": "Be visible, finish things, protect rest."
+ },
+ "monthLabels": [
+  [
+   "Feb",
+   "from about Feb 4"
+  ],
+  [
+   "Mar",
+   "from about Mar 6"
+  ],
+  [
+   "Apr",
+   "from about Apr 5"
+  ],
+  [
+   "May",
+   "from about May 6"
+  ],
+  [
+   "Jun",
+   "from about Jun 6"
+  ],
+  [
+   "Jul",
+   "from about Jul 7"
+  ],
+  [
+   "Aug",
+   "from about Aug 8"
+  ],
+  [
+   "Sep",
+   "from about Sep 8"
+  ],
+  [
+   "Oct",
+   "from about Oct 8"
+  ],
+  [
+   "Nov",
+   "from about Nov 7"
+  ],
+  [
+   "Dec",
+   "from about Dec 7"
+  ],
+  [
+   "Jan",
+   "from about Jan 6"
+  ]
+ ],
+ "generates": {
+  "Wood": "Fire",
+  "Fire": "Earth",
+  "Earth": "Metal",
+  "Metal": "Water",
+  "Water": "Wood"
+ },
+ "controls": {
+  "Wood": "Earth",
+  "Earth": "Water",
+  "Water": "Fire",
+  "Fire": "Metal",
+  "Metal": "Wood"
+ },
+ "numbersByElement": {
+  "Water": [
+   1
+  ],
+  "Earth": [
+   2,
+   5,
+   8
+  ],
+  "Wood": [
+   3,
+   4
+  ],
+  "Fire": [
+   9
+  ],
+  "Metal": [
+   6,
+   7
+  ]
+ }
+}

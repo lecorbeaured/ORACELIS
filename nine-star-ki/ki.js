@@ -25,10 +25,29 @@ if(form){
     if(!y||y<1900||y>2100){err.textContent="Enter a four digit year between 1900 and 2100.";return}
     if(!d||d<1||d>new Date(y,m,0).getDate()){err.textContent="Enter a valid day for that month.";return}
     var r=kiNumber(y,m,d),t=TYPES[r.k];
+    if($("rm")){$("rm").value=m;$("rd").value=d;$("ry").value=y;}
     var note=r.early?"Your birthday is before Feb 4, so the calculation uses "+r.eff+", the previous Ki year.":"Your birthday is on or after Feb 4, so the calculation uses "+r.eff+".";
     var how="11 minus "+r.s+(11-r.s>9?", reduced to "+r.k+".":", giving "+r.k+".");
-    $("out").innerHTML='<section class="card res" aria-live="polite"><div class="big"><div class="num">'+r.k+'</div><div><h2 class="nm">'+esc(t.name)+'</h2><span class="chip">'+esc(t.el)+'</span></div></div><p>'+esc(t.tag)+'. '+esc(t.line)+'</p><p><a class="btn" href="'+esc(t.url)+'">Read the full '+esc(t.name)+' profile</a></p><p class="note">'+esc(note)+' Year digits reduce to '+r.s+'. '+esc(how)+'</p><p class="note">The exact cutoff is the solar new year (Feb 3 to 5). This tool uses Feb 4.</p></section>';
+    $("out").innerHTML='<section class="card res" aria-live="polite"><div class="big"><div class="num">'+r.k+'</div><div><h2 class="nm">'+esc(t.name)+'</h2><span class="chip">'+esc(t.el)+'</span></div></div><p>'+esc(t.tag)+'. '+esc(t.line)+'</p><p><a class="btn" href="'+esc(t.url)+'">Read the full '+esc(t.name)+' profile</a> <a class="btn" href="#report">Get my personal report</a></p><p class="note">'+esc(note)+' Year digits reduce to '+r.s+'. '+esc(how)+'</p><p class="note">The exact cutoff is the solar new year (Feb 3 to 5). This tool uses Feb 4.</p></section>';
     $("out").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+var rf=$("reportForm");
+if(rf){
+  var MN2=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  $("rm").innerHTML=MN2.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join("");
+  rf.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var msg=$("rmsg"),btn=rf.querySelector("button");
+    var y=+$("ry").value,m=+$("rm").value,d=+$("rd").value,em=$("re").value.trim(),nm=$("rn").value.trim();
+    if(!y||y<1900||y>2100){msg.textContent="Enter a four digit birth year.";return}
+    if(!d||d<1||d>new Date(y,m,0).getDate()){msg.textContent="Enter a valid birth day.";return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent="Enter a valid email address.";return}
+    msg.textContent="Starting secure checkout...";btn.disabled=true;
+    fetch("/api/ki-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({year:y,month:m,day:d,email:em,name:nm})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+    .then(function(x){if(x.ok&&x.j.url){window.location.href=x.j.url}else{msg.textContent=(x.j&&x.j.error)||"Something went wrong. Try again.";btn.disabled=false}})
+    .catch(function(){msg.textContent="Network error. Try again.";btn.disabled=false});
   });
 }
 var forms=document.querySelectorAll("form.sub");

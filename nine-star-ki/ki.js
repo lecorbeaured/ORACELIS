@@ -13,6 +13,9 @@ function kiNumber(y,m,d){
 if(typeof module!=="undefined"&&module.exports){module.exports={kiNumber:kiNumber};}
 if(typeof document==="undefined")return;
 function $(i){return document.getElementById(i)}
+function ev(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}}
+var PRICES={standard:26,deep:35},NAMES={standard:"Nine Star Ki Personal Report",deep:"Nine Star Ki Deep Dive"};
+function item(t){return [{item_id:"ki_"+t,item_name:NAMES[t],price:PRICES[t],quantity:1}]}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var form=$("kiForm");
 if(form){
@@ -25,6 +28,7 @@ if(form){
     if(!y||y<1900||y>2100){err.textContent="Enter a four digit year between 1900 and 2100.";return}
     if(!d||d<1||d>new Date(y,m,0).getDate()){err.textContent="Enter a valid day for that month.";return}
     var r=kiNumber(y,m,d),t=TYPES[r.k];
+    ev("ki_calculate",{ki_number:r.k,ki_type:t.name,early_year:r.early?"yes":"no"});
     if($("rm")){$("rm").value=m;$("rd").value=d;$("ry").value=y;}
     var note=r.early?"Your birthday is before Feb 4, so the calculation uses "+r.eff+", the previous Ki year.":"Your birthday is on or after Feb 4, so the calculation uses "+r.eff+".";
     var how="11 minus "+r.s+(11-r.s>9?", reduced to "+r.k+".":", giving "+r.k+".");
@@ -32,13 +36,21 @@ if(form){
     $("out").scrollIntoView({behavior:"smooth",block:"start"});
   });
 }
+(function(){
+  if(!/\/nine-star-ki\/thanks\/?$/.test(location.pathname))return;
+  var q=new URLSearchParams(location.search),t=q.get("tier")==="deep"?"deep":"standard",sid=q.get("sid")||"";
+  if(!/^cs_(test_|live_)?[A-Za-z0-9]{10,}$/.test(sid))return;
+  var key="ki_purchase_"+sid;
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1")}catch(e){}
+  ev("purchase",{transaction_id:sid,currency:"USD",value:PRICES[t],items:item(t)});
+})();
 var rf=$("reportForm");
 if(rf){
   var MN2=["January","February","March","April","May","June","July","August","September","October","November","December"];
   $("rm").innerHTML=MN2.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join("");
   var tb=$("tierBtn");
   Array.prototype.forEach.call(rf.querySelectorAll("input[name=tier]"),function(r){
-    r.addEventListener("change",function(){if(tb)tb.textContent=r.value==="deep"?"Get my Deep Dive, $35":"Get my report, $26"});
+    r.addEventListener("change",function(){ev("select_item",{item_list_name:"ki_reports",items:item(r.value==="deep"?"deep":"standard")});if(tb)tb.textContent=r.value==="deep"?"Get my Deep Dive, $35":"Get my report, $26"});
   });
   rf.addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -51,7 +63,7 @@ if(rf){
     var tr=rf.querySelector("input[name=tier]:checked"),tier=tr&&tr.value==="deep"?"deep":"standard";
     fetch("/api/ki-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({year:y,month:m,day:d,email:em,name:nm,tier:tier})})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-    .then(function(x){if(x.ok&&x.j.url){window.location.href=x.j.url}else{msg.textContent=(x.j&&x.j.error)||"Something went wrong. Try again.";btn.disabled=false}})
+    .then(function(x){if(x.ok&&x.j.url){ev("begin_checkout",{currency:"USD",value:PRICES[tier],items:item(tier),transport_type:"beacon"});setTimeout(function(){window.location.href=x.j.url},150)}else{msg.textContent=(x.j&&x.j.error)||"Something went wrong. Try again.";btn.disabled=false}})
     .catch(function(){msg.textContent="Network error. Try again.";btn.disabled=false});
   });
 }
@@ -64,7 +76,7 @@ Array.prototype.forEach.call(forms,function(f){
     msg.textContent="Sending...";
     fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em})})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-    .then(function(x){msg.textContent=x.ok?"You are on the list. Check your inbox.":(x.j&&x.j.error)||"Something went wrong. Try again.";if(x.ok)f.reset()})
+    .then(function(x){msg.textContent=x.ok?"You are on the list. Check your inbox.":(x.j&&x.j.error)||"Something went wrong. Try again.";if(x.ok){ev("generate_lead",{method:"ki_newsletter"});f.reset()}})
     .catch(function(){msg.textContent="Network error. Try again."});
   });
 });

@@ -37,6 +37,11 @@ function fakeRedis() { const m = new Map(); return { m, async set(k, v, o) { if 
   assert.ok(lastSessionArgs.success_url.endsWith('/nine-star-ki/thanks/'));
   ok('checkout creates a $26 session with metadata');
 
+  process.env.STRIPE_PRICE_KI_REPORT = 'price_test_abc';
+  r = mockRes(); await checkout(mockReq({ year: 1990, month: 3, day: 3, email: 'c@d.com' }), r);
+  assert.strictEqual(lastSessionArgs.line_items[0].price, 'price_test_abc'); assert.strictEqual(lastSessionArgs.line_items[0].price_data, undefined);
+  delete process.env.STRIPE_PRICE_KI_REPORT; ok('checkout uses the catalog price id when set');
+
   r = mockRes(); await checkout(mockReq({ year: 1983, month: 2, day: 31, email: 'a@b.com' }), r); assert.strictEqual(r.code, 400); ok('checkout rejects impossible date');
   r = mockRes(); await checkout(mockReq({ year: 1983, month: 6, day: 10, email: 'nope' }), r); assert.strictEqual(r.code, 400); ok('checkout rejects bad email');
   r = mockRes(); await checkout({ method: 'GET', headers: {}, socket: {} }, r); assert.strictEqual(r.code, 405); ok('checkout rejects GET');

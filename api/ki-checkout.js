@@ -1,9 +1,11 @@
 // api/ki-checkout.js
 // Creates a Stripe Checkout session for the personalized Nine Star Ki report.
-// The price is set here with inline price_data, so no Stripe dashboard product is needed.
+// Uses the catalog product "ORACELIS Nine Star Ki Personal Report" via STRIPE_PRICE_KI_REPORT
+// (a price_... id, test in Preview, live in Production). If that variable is missing it falls
+// back to an inline $26 price so checkout still works.
 //
-// Env: STRIPE_SECRET_KEY, SITE_URL (optional, default https://oracelis.app),
-//      KI_REPORT_PRICE_CENTS (optional, default 2600)
+// Env: STRIPE_SECRET_KEY, STRIPE_PRICE_KI_REPORT, SITE_URL (optional, default https://oracelis.app),
+//      KI_REPORT_PRICE_CENTS (optional fallback amount, default 2600)
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { rateLimit } = require('./_rateLimit');
@@ -38,17 +40,19 @@ module.exports = async (req, res) => {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       customer_email: email,
-      line_items: [{
-        quantity: 1,
-        price_data: {
-          currency: 'usd',
-          unit_amount: price,
-          product_data: {
-            name: `Nine Star Ki Personal Report and ${FORECAST_YEAR} Forecast`,
-            description: 'Personalized PDF report emailed after payment',
+      line_items: [process.env.STRIPE_PRICE_KI_REPORT
+        ? { price: process.env.STRIPE_PRICE_KI_REPORT, quantity: 1 }
+        : {
+          quantity: 1,
+          price_data: {
+            currency: 'usd',
+            unit_amount: price,
+            product_data: {
+              name: `Nine Star Ki Personal Report and ${FORECAST_YEAR} Forecast`,
+              description: 'Personalized PDF report emailed after payment',
+            },
           },
-        },
-      }],
+        }],
       metadata: { product: 'ki_report', y: String(y), m: String(m), d: String(d), fy: String(FORECAST_YEAR), name },
       custom_text: { submit: { message: 'Your report is generated and emailed within minutes of payment.' } },
       success_url: `${base}/nine-star-ki/thanks/`,

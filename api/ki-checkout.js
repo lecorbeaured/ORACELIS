@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
         }],
       metadata: { product: 'ki_report', tier, y: String(y), m: String(m), d: String(d), fy: String(FORECAST_YEAR), name },
       custom_text: { submit: { message: 'Your report is generated and emailed within minutes of payment.' } },
-      success_url: `${base}/nine-star-ki/thanks/`,
+      success_url: `${base}/nine-star-ki/thanks/?tier=${tier}&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/nine-star-ki/#report`,
     });
     return res.status(200).json({ url: session.url });

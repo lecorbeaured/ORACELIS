@@ -34,7 +34,7 @@ function fakeRedis() { const m = new Map(); return { m, async set(k, v, o) { if 
   assert.strictEqual(lastSessionArgs.metadata.product, 'ki_report');
   assert.strictEqual(lastSessionArgs.metadata.y, '1983'); assert.strictEqual(lastSessionArgs.metadata.name, 'Alex bRivera');
   assert.strictEqual(lastSessionArgs.customer_email, 'a@b.com');
-  assert.ok(lastSessionArgs.success_url.endsWith('/nine-star-ki/thanks/'));
+  assert.ok(lastSessionArgs.success_url.includes('/nine-star-ki/thanks/?tier=standard&sid={CHECKOUT_SESSION_ID}'));
   ok('checkout creates a $26 session with metadata');
 
   process.env.STRIPE_PRICE_KI_REPORT = 'price_test_abc';

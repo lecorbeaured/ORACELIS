@@ -4,8 +4,11 @@
 // (a price_... id, test in Preview, live in Production). If that variable is missing it falls
 // back to an inline $26 price so checkout still works.
 //
-// Env: STRIPE_SECRET_KEY, STRIPE_PRICE_KI_REPORT, SITE_URL (optional, default https://oracelis.app),
-//      KI_REPORT_PRICE_CENTS (optional fallback amount, default 2600)
+// Two tiers: the standard $26 report (STRIPE_PRICE_KI_REPORT) and the $35 Deep Dive (STRIPE_PRICE_KI_DEEP),
+// chosen with `tier: 'deep'` in the request body.
+//
+// Env: STRIPE_SECRET_KEY, STRIPE_PRICE_KI_REPORT, STRIPE_PRICE_KI_DEEP, SITE_URL (optional, default https://oracelis.app),
+//      KI_REPORT_PRICE_CENTS / KI_DEEP_PRICE_CENTS (optional fallback amounts, default 2600 / 3500)
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { rateLimit } = require('./_rateLimit');
@@ -34,26 +37,26 @@ module.exports = async (req, res) => {
   }
 
   const base = (process.env.SITE_URL || 'https://oracelis.app').replace(/\/$/, '');
-  const price = parseInt(process.env.KI_REPORT_PRICE_CENTS, 10) || 2600;
+  const tier = b.tier === 'deep' ? 'deep' : 'standard';
+  const T = tier === 'deep'
+    ? { priceId: process.env.STRIPE_PRICE_KI_DEEP, cents: parseInt(process.env.KI_DEEP_PRICE_CENTS, 10) || 3500, name: `Nine Star Ki Deep Dive and ${FORECAST_YEAR} Forecast`, description: 'Personalized 12 page PDF deep dive, with a nine-year map, emailed after payment' }
+    : { priceId: process.env.STRIPE_PRICE_KI_REPORT, cents: parseInt(process.env.KI_REPORT_PRICE_CENTS, 10) || 2600, name: `Nine Star Ki Personal Report and ${FORECAST_YEAR} Forecast`, description: 'Personalized PDF report emailed after payment' };
 
   try {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       customer_email: email,
-      line_items: [process.env.STRIPE_PRICE_KI_REPORT
-        ? { price: process.env.STRIPE_PRICE_KI_REPORT, quantity: 1 }
+      line_items: [T.priceId
+        ? { price: T.priceId, quantity: 1 }
         : {
           quantity: 1,
           price_data: {
             currency: 'usd',
-            unit_amount: price,
-            product_data: {
-              name: `Nine Star Ki Personal Report and ${FORECAST_YEAR} Forecast`,
-              description: 'Personalized PDF report emailed after payment',
-            },
+            unit_amount: T.cents,
+            product_data: { name: T.name, description: T.description },
           },
         }],
-      metadata: { product: 'ki_report', y: String(y), m: String(m), d: String(d), fy: String(FORECAST_YEAR), name },
+      metadata: { product: 'ki_report', tier, y: String(y), m: String(m), d: String(d), fy: String(FORECAST_YEAR), name },
       custom_text: { submit: { message: 'Your report is generated and emailed within minutes of payment.' } },
       success_url: `${base}/nine-star-ki/thanks/`,
       cancel_url: `${base}/nine-star-ki/#report`,

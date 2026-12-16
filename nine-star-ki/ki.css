@@ -66,6 +66,16 @@ details p{margin:8px 0 0;color:var(--mute)}
 .buy{border-color:var(--gold)}
 .buy .price{font-family:var(--display);font-size:2.2rem;color:var(--gold);line-height:1}
 .buy ul{margin:8px 0 14px;padding-left:20px}
+.tiers{display:grid;gap:12px;margin:14px 0 18px;border:0;padding:0}
+.tiers legend{font-size:.85rem;color:var(--mute);margin-bottom:8px;padding:0}
+.tier input{position:absolute;opacity:0;pointer-events:none}
+.tier label{display:block;margin:0;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tier input:checked+label{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tier input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.tier .tp{font-family:var(--display);font-size:1.7rem;color:var(--gold);line-height:1}
+.tier .tn{font-weight:600;margin-right:8px}
+.tier .tb{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 8px;margin-left:6px}
+.tier ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:.92rem}
 .buy form{display:flex;flex-direction:column;gap:12px}
 .cta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--mute);font-size:.85rem}

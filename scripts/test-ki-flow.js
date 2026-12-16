@@ -87,5 +87,31 @@ function fakeRedis() { const m = new Map(); return { m, async set(k, v, o) { if 
   const evt3 = JSON.stringify({ ...evt, id: 'evt_3', data: { object: { ...session, id: 'cs_web_3' } } });
   r = mockRes(); await webhook(mk(evt3, Stripe.webhooks.generateTestHeaderString({ payload: evt3, secret: process.env.STRIPE_WEBHOOK_SECRET })), r); assert.strictEqual(r.code, 500); ok('webhook returns 500 on failed send so Stripe retries');
 
+  // ---- $35 Deep Dive tier
+  r = mockRes(); await checkout(mockReq({ year: 1983, month: 6, day: 10, email: 'a@b.com', tier: 'deep' }), r);
+  assert.strictEqual(r.code, 200); assert.strictEqual(lastSessionArgs.line_items[0].price_data.unit_amount, 3500); assert.strictEqual(lastSessionArgs.metadata.tier, 'deep');
+  assert.ok(lastSessionArgs.line_items[0].price_data.product_data.name.includes('Deep Dive')); ok('deep checkout creates a $35 session tagged tier=deep');
+  process.env.STRIPE_PRICE_KI_DEEP = 'price_deep_abc';
+  r = mockRes(); await checkout(mockReq({ year: 1990, month: 3, day: 3, email: 'c@d.com', tier: 'deep' }), r);
+  assert.strictEqual(lastSessionArgs.line_items[0].price, 'price_deep_abc'); assert.strictEqual(lastSessionArgs.line_items[0].price_data, undefined);
+  r = mockRes(); await checkout(mockReq({ year: 1990, month: 3, day: 3, email: 'c@d.com' }), r);
+  assert.strictEqual(lastSessionArgs.line_items[0].price_data.unit_amount, 2600); assert.strictEqual(lastSessionArgs.metadata.tier, 'standard');
+  r = mockRes(); await checkout(mockReq({ year: 1990, month: 3, day: 3, email: 'c@d.com', tier: 'bogus' }), r);
+  assert.strictEqual(lastSessionArgs.metadata.tier, 'standard'); assert.strictEqual(lastSessionArgs.line_items[0].price_data.unit_amount, 2600);
+  delete process.env.STRIPE_PRICE_KI_DEEP; ok('deep uses its own price id; standard and unknown tiers stay $26');
+
+  fulfil.deps.send = async (p) => { sent.push(p); return { data: { id: 'x' }, error: null }; };
+  const kiYears = {}; for (let y = 1950; y < 1970; y++) { const k = require('../api/_kiReport').kiNumber(y, 6, 15).k; if (!kiYears[k]) kiYears[k] = y; }
+  for (let k = 1; k <= 9; k++) {
+    const before2 = sent.length;
+    const o = await fulfil.fulfillKiSession({ id: 'cs_deep_' + k, payment_status: 'paid', customer_details: { email: 'deep@example.com' }, metadata: { product: 'ki_report', tier: 'deep', y: String(kiYears[k]), m: '6', d: '15', fy: '2027', name: 'Deep Reader' } });
+    assert.strictEqual(o.sent, true); assert.strictEqual(o.k, k); assert.strictEqual(o.tier, 'deep');
+    const mail = sent[before2]; const buf = mail.attachments[0].content;
+    assert.ok(mail.subject.includes('Deep Dive')); assert.ok(/Deep-Dive\.pdf$/.test(mail.attachments[0].filename)); assert.strictEqual(buf.slice(0, 4).toString(), '%PDF'); assert.ok(buf.length > 20000);
+    assert.ok((buf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length >= 11);
+  }
+  ok('deep fulfilment emails a 12 page PDF for every number 1 to 9');
+  out = await fulfil.fulfillKiSession({ ...session, id: 'cs_std_after' }); assert.strictEqual(out.tier, 'standard'); assert.ok(!sent[sent.length - 1].subject.includes('Deep Dive')); ok('standard report is unchanged by the new tier');
+
   console.log(`\n${n} checks passed`);
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

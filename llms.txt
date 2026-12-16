@@ -1,0 +1,21 @@
+# ORACELIS
+
+> ORACELIS (oracelis.app) offers free numerology, astrology, and Nine Star Ki tools and guides, plus paid personalized PDF reports. Content is symbolic and for reflection and entertainment, not medical, financial, or psychological advice.
+
+## Nine Star Ki
+- [Nine Star Ki calculator](https://oracelis.app/nine-star-ki/): free tool that finds your Ki number (1 to 9), element, and profile from your birth date
+- [Personal Report ($26) and Deep Dive ($35)](https://oracelis.app/nine-star-ki/#report): personalized PDF reports delivered by email
+- [Sample Deep Dive PDF](https://oracelis.app/nine-star-ki/sample-deep-dive-8-white-mountain.pdf)
+
+## Nine Star Ki guides
+- [What is Nine Star Ki?](https://oracelis.app/blog/what-is-nine-star-ki.html)
+- [How to calculate your Nine Star Ki number](https://oracelis.app/blog/how-to-calculate-nine-star-ki-number.html)
+- [Nine Star Ki vs life path number](https://oracelis.app/blog/nine-star-ki-vs-life-path-number.html)
+- [The five elements in Nine Star Ki](https://oracelis.app/blog/nine-star-ki-five-elements.html)
+- [Nine Star Ki compatibility](https://oracelis.app/blog/nine-star-ki-compatibility.html)
+- [Nine Star Ki 2027 forecast](https://oracelis.app/blog/nine-star-ki-2027-forecast.html)
+- [Michio Kushi and Nine Star Ki](https://oracelis.app/blog/michio-kushi-nine-star-ki-macrobiotics.html)
+- [Career and money by Ki number](https://oracelis.app/blog/nine-star-ki-career-and-money-by-type.html)
+
+## Numerology and astrology
+- [All articles](https://oracelis.app/blog/)

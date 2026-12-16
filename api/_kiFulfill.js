@@ -9,6 +9,7 @@
 const { Redis } = require('@upstash/redis');
 const { Resend } = require('resend');
 const { renderReport, kiNumber, calcNote } = require('./_kiReport');
+const { renderDeepDive } = require('./_kiDeepDive');
 
 const FROM = 'ORACELIS <readings@oracelis.app>';
 const PROCESSING_TTL = 10 * 60;            // a crashed attempt can be retried after 10 minutes
@@ -25,18 +26,19 @@ const deps = {
     return resend.emails.send(payload);
   },
   render: renderReport,
+  renderDeep: renderDeepDive,
 };
 
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-function emailHtml(name, typeName, n, fy) {
+function emailHtml(name, typeName, n, fy, deep) {
   const hi = name ? `Hi ${esc(name.split(' ')[0])},` : 'Hello,';
   return `<div style="background:#0a0a12;padding:32px 16px;font-family:Georgia,serif;">
 <div style="max-width:560px;margin:0 auto;background:#12121f;border:1px solid #2d1b4e;border-radius:12px;padding:32px;color:#e8e4f0;">
 <p style="letter-spacing:.3em;color:#d4a574;margin:0 0 20px;font-size:14px;">ORACELIS</p>
-<h1 style="font-size:24px;margin:0 0 16px;color:#e8e4f0;">Your Nine Star Ki report is ready</h1>
+<h1 style="font-size:24px;margin:0 0 16px;color:#e8e4f0;">${deep ? 'Your Nine Star Ki Deep Dive is ready' : 'Your Nine Star Ki report is ready'}</h1>
 <p style="line-height:1.6;">${hi}</p>
-<p style="line-height:1.6;">Your personal report is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the report includes your ${fy} forecast and a month-by-month guide.</p>
+<p style="line-height:1.6;">${deep ? `Your Deep Dive is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the guide includes your nine-year map from ${fy}, your ${fy} forecast, a month-by-month plan, and a 30-day practice.` : `Your personal report is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the report includes your ${fy} forecast and a month-by-month guide.`}</p>
 <p style="line-height:1.6;">Read it with a cup of tea, and use the worksheet at the end. If anything looks wrong, such as a mistyped birth date, just reply to this email and we will fix it.</p>
 <p style="line-height:1.6;color:#a8a4b8;font-size:13px;">This report is traditional symbolism offered for reflection and entertainment, not medical, financial, or psychological advice.</p>
 </div></div>`;
@@ -54,6 +56,7 @@ async function fulfillKiSession(session) {
   const fy = parseInt(md.fy, 10) || 2027;
   if (!(y >= 1900 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) throw new Error('ki fulfil: bad birth date on session ' + session.id);
   const name = String(md.name || '').slice(0, 60);
+  const deep = md.tier === 'deep';
 
   const redis = deps.redis();
   const key = 'ki:sent:' + session.id;
@@ -67,19 +70,20 @@ async function fulfillKiSession(session) {
   try {
     const { k } = kiNumber(y, m, d);
     const typeName = require('./_ki-data.json').types[String(k)].name;
-    const pdf = await deps.render({ n: k, name, birth: { y, m, d }, fy, note: calcNote({ y, m, d }) });
+    const args = { n: k, name, birth: { y, m, d }, fy, note: calcNote({ y, m, d }) };
+    const pdf = await (deep ? deps.renderDeep(args) : deps.render(args));
     const { error } = await deps.send({
       from: FROM,
       to: email,
       replyTo: process.env.CONTACT_EMAIL || 'support@oracelis.app',
-      subject: `Your Nine Star Ki report: ${k} ${typeName}`,
-      html: emailHtml(name, typeName, k, fy),
-      text: `Your Nine Star Ki report is attached. Your Ki number is ${k}, ${typeName}. Reply to this email if anything looks wrong.`,
-      attachments: [{ filename: `Nine-Star-Ki-${k}-${typeName.replace(/\s+/g, '-')}-Report.pdf`, content: pdf }],
+      subject: deep ? `Your Nine Star Ki Deep Dive: ${k} ${typeName}` : `Your Nine Star Ki report: ${k} ${typeName}`,
+      html: emailHtml(name, typeName, k, fy, deep),
+      text: `Your Nine Star Ki ${deep ? 'Deep Dive' : 'report'} is attached. Your Ki number is ${k}, ${typeName}. Reply to this email if anything looks wrong.`,
+      attachments: [{ filename: `Nine-Star-Ki-${k}-${typeName.replace(/\s+/g, '-')}-${deep ? 'Deep-Dive' : 'Report'}.pdf`, content: pdf }],
     });
     if (error) throw new Error('resend: ' + JSON.stringify(error));
     if (redis) await redis.set(key, 'sent', { ex: SENT_TTL });
-    return { sent: true, k };
+    return { sent: true, k, tier: deep ? 'deep' : 'standard' };
   } catch (e) {
     if (redis) { try { await redis.del(key); } catch (_) { /* ignore */ } }
     throw e;

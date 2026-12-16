@@ -36,6 +36,10 @@ var rf=$("reportForm");
 if(rf){
   var MN2=["January","February","March","April","May","June","July","August","September","October","November","December"];
   $("rm").innerHTML=MN2.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join("");
+  var tb=$("tierBtn");
+  Array.prototype.forEach.call(rf.querySelectorAll("input[name=tier]"),function(r){
+    r.addEventListener("change",function(){if(tb)tb.textContent=r.value==="deep"?"Get my Deep Dive, $35":"Get my report, $26"});
+  });
   rf.addEventListener("submit",function(ev){
     ev.preventDefault();
     var msg=$("rmsg"),btn=rf.querySelector("button");
@@ -44,7 +48,8 @@ if(rf){
     if(!d||d<1||d>new Date(y,m,0).getDate()){msg.textContent="Enter a valid birth day.";return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent="Enter a valid email address.";return}
     msg.textContent="Starting secure checkout...";btn.disabled=true;
-    fetch("/api/ki-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({year:y,month:m,day:d,email:em,name:nm})})
+    var tr=rf.querySelector("input[name=tier]:checked"),tier=tr&&tr.value==="deep"?"deep":"standard";
+    fetch("/api/ki-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({year:y,month:m,day:d,email:em,name:nm,tier:tier})})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
     .then(function(x){if(x.ok&&x.j.url){window.location.href=x.j.url}else{msg.textContent=(x.j&&x.j.error)||"Something went wrong. Try again.";btn.disabled=false}})
     .catch(function(){msg.textContent="Network error. Try again.";btn.disabled=false});

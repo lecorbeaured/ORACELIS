@@ -13,15 +13,21 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { fulfillKiSession } = require('./_kiFulfill');
 
+// Read the request stream FIRST and never touch req.body beforehand: on Vercel, req.body is a lazy
+// getter that parses (and consumes) the stream the moment it is accessed, which would break the
+// signature check. Only fall back to req.body when the stream is not readable (e.g. test mocks).
 function rawBody(req) {
   return new Promise((resolve, reject) => {
+    if (typeof req.on === 'function' && !req.readableEnded) {
+      const chunks = [];
+      req.on('data', (c) => chunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c)));
+      req.on('end', () => resolve(Buffer.concat(chunks)));
+      req.on('error', reject);
+      return;
+    }
     if (Buffer.isBuffer(req.body)) return resolve(req.body);
     if (typeof req.body === 'string') return resolve(Buffer.from(req.body));
-    if (req.body && typeof req.body === 'object') return reject(new Error('body was already parsed, raw bytes are needed'));
-    const chunks = [];
-    req.on('data', (c) => chunks.push(c));
-    req.on('end', () => resolve(Buffer.concat(chunks)));
-    req.on('error', reject);
+    return reject(new Error('body was already consumed, raw bytes are needed'));
   });
 }
 

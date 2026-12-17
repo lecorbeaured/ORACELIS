@@ -78,5 +78,12 @@ details p{margin:8px 0 0;color:var(--mute)}
 .tier ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:.92rem}
 .buy form{display:flex;flex-direction:column;gap:12px}
 .cta{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.more{margin-top:40px}
+.more h2{font-size:1.3rem;margin:0}
+.more-grid{list-style:none;display:grid;gap:12px;padding:0;margin:12px 0 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.more-grid a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.more-grid a:hover,.more-grid a:focus-visible{border-color:var(--gold)}
+.more-grid strong{font-family:var(--display);font-size:1.25rem;color:var(--gold)}
+.more-grid span{color:var(--mute);font-size:.92rem}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--mute);font-size:.85rem}
 footer p{margin:6px 0}

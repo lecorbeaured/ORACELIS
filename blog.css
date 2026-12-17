@@ -37,6 +37,11 @@
 }
 .blog-nav nav a.blog-nav-link:hover { color: var(--gold-shimmer); }
 .blog-cta { padding: 0.55rem 1.2rem; font-size: 0.75rem; }
+@media (max-width: 720px) {
+  .blog-nav-inner { flex-wrap: wrap; justify-content: center; gap: 0.5rem 1rem; }
+  .blog-nav nav { flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; }
+  .blog-nav nav a.blog-nav-link { font-size: 0.8rem; }
+}
 
 /* ---- Blog index ---- */
 .blog-index-hero { text-align: center; padding: var(--space-2xl) 0 var(--space-xl); }

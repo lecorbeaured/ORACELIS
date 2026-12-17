@@ -149,7 +149,7 @@ def render(i, a):
   <link rel="icon" href="/favicon.ico?v=20261018c" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261018c">
   <link rel="stylesheet" href="/css/styles.css?v=20261023a">
-  <link rel="stylesheet" href="/blog.css?v=20261215a">
+  <link rel="stylesheet" href="/blog.css?v=20261216a">
   <script type="application/ld+json">
   {graph}
   </script>
@@ -220,7 +220,7 @@ def main():
           "description": "Guides to Nine Star Ki, numerology, and astrology.",
           "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{BASE}/blog/{a['slug']}.html"} for a in ARTICLES]}
     ix = ix.replace('<script src="/js/consent.js">', f'<script type="application/ld+json" id="blog-ld">{json.dumps(ld, ensure_ascii=False)}</script>\n  <script src="/js/consent.js">', 1)
-    ix = ix.replace('/blog.css?v=20261018d', '/blog.css?v=20261215a')
+    ix = ix.replace('/blog.css?v=20261216a', '/blog.css?v=20261216a')
     open(p, "w", encoding="utf-8").write(ix)
 
     # sitemap

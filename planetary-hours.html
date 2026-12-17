@@ -446,10 +446,21 @@ src="https://www.facebook.com/tr?id=1265608872395585&ev=PageView&noscript=1"
     @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
     @keyframes fadeUp   { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:translateY(0)} }
 
+    .more{margin:56px 0 0}
+    .more h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.6rem;color:var(--gold);margin:0 0 14px}
+    .more-grid{list-style:none;display:grid;gap:12px;padding:0;margin:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+    .more-grid a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;background:rgba(200,197,214,0.05);border:1px solid rgba(212,165,116,0.2);padding:18px;text-decoration:none;transition:border-color .2s}
+    .more-grid a:hover,.more-grid a:focus-visible{border-color:var(--gold)}
+    .more-grid strong{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.3rem;color:var(--gold)}
+    .more-grid span{color:var(--moonbeam);font-size:.9rem;line-height:1.5}
+    .nav-link[aria-current="page"]{color:var(--gold)}
+
     /* ── Mobile ── */
     @media(max-width:560px){
       nav { padding: 18px 20px; }
-      .nav-links { display: none; }
+      nav[aria-label="Main"] { flex-wrap:wrap; justify-content:center; gap:10px 0; }
+      .nav-links { flex-basis:100%; justify-content:center; flex-wrap:wrap; gap:8px 16px; }
+      .nav-links .nav-cta { display:none; }
       .cur-card { padding: 22px 18px; }
       .big-glyph { display: none; }
       .h-row { grid-template-columns: 28px 1fr 70px; }
@@ -518,7 +529,9 @@ src="https://www.facebook.com/tr?id=1265608872395585&ev=PageView&noscript=1"
 <nav aria-label="Main">
   <a href="https://oracelis.app/" class="nav-brand">✦ ORACELIS</a>
   <div class="nav-links">
+    <a href="https://oracelis.app/planetary-hours" class="nav-link" aria-current="page">Planetary Hours</a>
     <a href="https://oracelis.app/electional-astrology" class="nav-link">Best Dates</a>
+    <a href="https://oracelis.app/nine-star-ki/" class="nav-link">Nine Star Ki</a>
     <a href="https://oracelis.app/blog/" class="nav-link">Journal</a>
     <a href="https://oracelis.app/#reading-form" class="nav-cta">Get a Reading</a>
   </div>
@@ -662,6 +675,7 @@ src="https://www.facebook.com/tr?id=1265608872395585&ev=PageView&noscript=1"
 
     <p class="disclaimer">Planetary hours are a traditional astrological practice offered for reflection and entertainment. They do not predict events, and nothing here is medical, legal, or financial advice. Sunrise and sunset are calculated with a standard solar formula and are typically within a few minutes of published almanac times; they do not account for local terrain or elevation.</p>
   </section>
+<section class="more" aria-labelledby="more-h"><h2 id="more-h">More from ORACELIS</h2><ul class="more-grid"><li><a href="/electional-astrology"><strong>Best Dates</strong><span>Find the best day for a launch, a signing or a trip.</span></a></li><li><a href="/nine-star-ki/"><strong>Nine Star Ki</strong><span>Find your Ki number from your birth date.</span></a></li><li><a href="/#reading-form"><strong>Free Reading</strong><span>Get a free numerology reading from your birth date.</span></a></li></ul></section>
 </main>
 
 <footer class="site-footer">

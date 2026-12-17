@@ -113,5 +113,11 @@ function fakeRedis() { const m = new Map(); return { m, async set(k, v, o) { if 
   ok('deep fulfilment emails a 12 page PDF for every number 1 to 9');
   out = await fulfil.fulfillKiSession({ ...session, id: 'cs_std_after' }); assert.strictEqual(out.tier, 'standard'); assert.ok(!sent[sent.length - 1].subject.includes('Deep Dive')); ok('standard report is unchanged by the new tier');
 
+  {
+    const kiSrc = require('fs').readFileSync(require('path').join(__dirname, '..', 'nine-star-ki', 'ki.js'), 'utf8');
+    assert.ok(!/function\(ev\)\s*\{/.test(kiSrc), 'a handler parameter named ev would shadow the GA helper ev()');
+    ok('ki.js has no handler parameter shadowing the GA helper ev()');
+  }
+
   console.log(`\n${n} checks passed`);
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

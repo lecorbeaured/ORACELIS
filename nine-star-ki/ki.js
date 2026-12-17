@@ -21,8 +21,8 @@ var form=$("kiForm");
 if(form){
   var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
   $("m").innerHTML=MN.map(function(n,i){return '<option value="'+(i+1)+'">'+n+'</option>'}).join("");
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault();
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
     var m=+$("m").value,d=+$("d").value,y=+$("y").value;
     var err=$("err");err.textContent="";
     if(!y||y<1900||y>2100){err.textContent="Enter a four digit year between 1900 and 2100.";return}
@@ -52,8 +52,8 @@ if(rf){
   Array.prototype.forEach.call(rf.querySelectorAll("input[name=tier]"),function(r){
     r.addEventListener("change",function(){ev("select_item",{item_list_name:"ki_reports",items:item(r.value==="deep"?"deep":"standard")});if(tb)tb.textContent=r.value==="deep"?"Get my Deep Dive, $35":"Get my report, $26"});
   });
-  rf.addEventListener("submit",function(ev){
-    ev.preventDefault();
+  rf.addEventListener("submit",function(e){
+    e.preventDefault();
     var msg=$("rmsg"),btn=rf.querySelector("button");
     var y=+$("ry").value,m=+$("rm").value,d=+$("rd").value,em=$("re").value.trim(),nm=$("rn").value.trim();
     if(!y||y<1900||y>2100){msg.textContent="Enter a four digit birth year.";return}
@@ -69,8 +69,8 @@ if(rf){
 }
 var forms=document.querySelectorAll("form.sub");
 Array.prototype.forEach.call(forms,function(f){
-  f.addEventListener("submit",function(ev){
-    ev.preventDefault();
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
     var msg=f.querySelector(".msg"),em=f.querySelector("input[type=email]").value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent="Enter a valid email address.";return}
     msg.textContent="Sending...";

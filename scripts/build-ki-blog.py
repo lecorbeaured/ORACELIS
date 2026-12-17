@@ -204,6 +204,7 @@ def main():
     p = os.path.join(ROOT, "blog", "index.html")
     ix = open(p, encoding="utf-8").read()
     ix = re.sub(r'\s*<section class="ki-guides".*?</section>', "", ix, flags=re.S)
+    ix = re.sub(r'\s*<h2 class="blog-section-title">Numerology and astrology</h2>', "", ix)  # keep reruns idempotent
     cards = "".join(f'''
       <a class="blog-card" href="{a['slug']}.html"><span class="blog-card-kicker">{esc(a['kicker'])}</span><h2>{esc(a['title'])}</h2><p>{esc(a['desc'])}</p><span class="blog-card-read">Read →</span></a>''' for a in ARTICLES)
     sec = f'''

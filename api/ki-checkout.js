@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
   const base = (process.env.SITE_URL || 'https://oracelis.app').replace(/\/$/, '');
   const tier = b.tier === 'deep' ? 'deep' : 'standard';
   const T = tier === 'deep'
-    ? { priceId: process.env.STRIPE_PRICE_KI_DEEP, cents: parseInt(process.env.KI_DEEP_PRICE_CENTS, 10) || 3500, name: `Nine Star Ki Deep Dive and ${FORECAST_YEAR} Forecast`, description: 'Personalized 12 page PDF deep dive, with a nine-year map, emailed after payment' }
+    ? { priceId: process.env.STRIPE_PRICE_KI_DEEP, cents: parseInt(process.env.KI_DEEP_PRICE_CENTS, 10) || 3500, name: `Nine Star Ki Deep Dive and ${FORECAST_YEAR} Forecast`, description: 'Personalized 13 page PDF deep dive, with your month and behavior stars and a nine-year map, emailed after payment' }
     : { priceId: process.env.STRIPE_PRICE_KI_REPORT, cents: parseInt(process.env.KI_REPORT_PRICE_CENTS, 10) || 2600, name: `Nine Star Ki Personal Report and ${FORECAST_YEAR} Forecast`, description: 'Personalized PDF report emailed after payment' };
 
   try {

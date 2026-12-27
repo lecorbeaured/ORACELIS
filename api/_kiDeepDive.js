@@ -1,11 +1,13 @@
 // api/_kiDeepDive.js
-// Premium "Deep Dive" Nine Star Ki report (about 12 pages), one written guide per number 1-9.
+// Premium "Deep Dive" Nine Star Ki report (about 13 pages), one written guide per number 1-9.
 // Content lives in api/_ki-deep-data.json (built from scripts/deep-content/*.js by scripts/build-deep-data.js).
 // Reuses the standard report's star math so the forecast and month table always agree.
 
 const PDFDocument = require('pdfkit');
 const K = require('./_kiReport');
 const DATA = require('./_ki-data.json');
+const { kiStars, relate } = require('./_kiStars');
+const STARS = require('./_ki-stars-data.json');
 
 const DEEP = require('./_ki-deep-data.json');
 const { yearCenter, monthCenters, personalStar, MONTHS } = K;
@@ -128,15 +130,16 @@ function renderDeepDive({ n, name, birth, fy, note }) {
     h2('Inside this guide');
     table([
       ['1', 'Your number in depth: symbolism and its two faces'],
-      ['2', 'Your personality in layers, and three patterns to work with'],
-      ['3', 'Work and career'],
-      ['4', 'Money'],
-      ['5', 'Love and relationships, with all nine pairings'],
-      ['6', 'Daily rhythm and seasons'],
-      ['7', 'The turning-point playbook'],
-      ['8', `Your nine-year map, ${fy} to ${fy + 8}`],
-      ['9', `Your ${fy} forecast, month by month`],
-      ['10', 'A 30-day practice plan and reflection worksheet'],
+      ['2', 'Your three stars: year, month, and behavior'],
+      ['3', 'Your personality in layers, and three patterns to work with'],
+      ['4', 'Work and career'],
+      ['5', 'Money'],
+      ['6', 'Love and relationships, with all nine pairings'],
+      ['7', 'Daily rhythm and seasons'],
+      ['8', 'The turning-point playbook'],
+      ['9', `Your nine-year map, ${fy} to ${fy + 8}`],
+      ['10', `Your ${fy} forecast, month by month`],
+      ['11', 'A 30-day practice plan and reflection worksheet'],
     ], [40, CW - 40]);
     box('How your number was found.', note);
     newPage();
@@ -147,8 +150,37 @@ function renderDeepDive({ n, name, birth, fy, note }) {
     table(D.symbols, [130, CW - 130]);
     twoCols('Strengths', T.strengths, 'Challenges', T.challenges);
 
-    // ---- 2 layers
-    h2('2. Your personality in layers');
+
+    // ---- 2 three stars
+    h2('2. Your three stars');
+    const ST = kiStars(birth.y, birth.m, birth.d);
+    const cEl = DATA.types[String(ST.c)].element;
+    const eEl = DATA.types[String(ST.e)].element;
+    const lab = DATA.monthLabels[ST.idx];
+    p(`Nine Star Ki reads more than your birth year. Your year star is your core. Your month star describes your inner, instinctive self. Your behavior star describes how you tend to act and come across. Written as year, month, behavior, yours is ${ST.p}.${ST.c}.${ST.e}.`);
+    table([
+      [{ t: 'Star', b: true }, { t: 'Yours', b: true }, { t: 'What it describes', b: true }],
+      ['Year star', `${n} ${T.name} (${el})`, 'Your core nature and long-term pattern.'],
+      ['Month star', `${ST.c} ${typeName(ST.c)} (${cEl})`, 'Your inner life: feelings, instincts, and how you react in private.'],
+      ['Behavior star', `${ST.e} ${typeName(ST.e)} (${eEl})`, 'Your outward style: how you act and the first impression you make.'],
+    ], [100, 170, CW - 270]);
+    h3(`Your month star: ${ST.c} ${typeName(ST.c)}`);
+    p(STARS.character[ST.c].inner);
+    box('What you need.', STARS.character[ST.c].needs);
+    box('Under stress.', STARS.character[ST.c].stress);
+    h3(`Your behavior star: ${ST.e} ${typeName(ST.e)}`);
+    p(STARS.energetic[ST.e].outer);
+    box('Often misread as.', STARS.energetic[ST.e].misread);
+    box('Try this.', STARS.energetic[ST.e].tip);
+    h3('How your three stars work together');
+    p(STARS.blend[relate(cEl, el)]);
+    p(STARS.mask[relate(eEl, el)]);
+    const elems = [el, cEl, eEl];
+    p(new Set(elems).size === 1 ? `All three of your stars are ${el.toLowerCase()}, so this element runs strongly through you. Lean on its strengths and watch its blind spots.` : `Your three stars carry these elements: ${elems.map((x) => x.toLowerCase()).join(', ')}. The mix is part of why two people with the same year number can feel so different.`);
+    box('How these were found.', `Your birthday falls in the solar month that starts ${lab[1].replace('from ', '')}, which gives the month star. The behavior star is worked out from your year and month stars. ${ST.near ? 'Your birthday is within a day of a solar month change. If you were born close to the turn, check your exact birth time against a solar-term table, because your month star could be the neighboring one. ' : ''}Some schools use only the year and month stars, and the behavior star is a Western addition, so treat it as a lens for reflection.`);
+
+    // ---- 3 layers
+    h2('3. Your personality in layers');
     table(D.layers, [130, CW - 130]);
     h3('Three patterns to work with');
     D.patterns.forEach(([t, what, tryIt]) => {
@@ -159,21 +191,21 @@ function renderDeepDive({ n, name, birth, fy, note }) {
     });
 
     // ---- 3 work
-    h2('3. Work and career');
+    h2('4. Work and career');
     p(D.work.style);
     h3('Fields that often fit'); bullets(D.work.fits);
     h3('Common pitfalls'); bullets(D.work.pitfalls);
     h3('Three working rules'); bullets(D.work.rules);
 
     // ---- 4 money
-    h2('4. Money');
+    h2('5. Money');
     p(D.money.pattern); p(D.money.risk);
     h3('Habits to build'); bullets(D.money.habits);
     h3('Yearly money review: three questions'); bullets(D.money.review);
     noteText('This is reflection based on traditional symbolism. It is not financial advice.');
 
     // ---- 5 love
-    h2('5. Love and relationships');
+    h2('6. Love and relationships');
     p(D.love.how);
     h3('What you need'); bullets(D.love.needs);
     h3('How you handle conflict'); p(D.love.conflict);
@@ -183,20 +215,20 @@ function renderDeepDive({ n, name, birth, fy, note }) {
     noteText('These are tendencies from the traditional element cycle. Any pairing can work with awareness and care.');
 
     // ---- 6 rhythm
-    h2('6. Daily rhythm and seasons');
+    h2('7. Daily rhythm and seasons');
     p(D.rhythm.intro, { italic: true, color: C.mute, size: 10.5 });
     bullets(D.rhythm.daily);
     box('Your season.', D.rhythm.seasons);
 
     // ---- 7 turning playbook
-    h2('7. The turning-point playbook');
+    h2('8. The turning-point playbook');
     p('Every number meets a turning point in its own way. These are the early signs and the steps that tend to fit yours, so you can act before a hard stretch arrives.');
     h3('Early signs'); bullets(D.turning.signs);
     h3('Five steps through a turn');
     table(D.turning.steps.map(([t, d], i) => [`${i + 1}. ${t}`, d]), [150, CW - 150]);
 
     // ---- 8 nine-year map
-    newPage(); h2(`8. Your nine-year map, ${fy} to ${fy + 8}`);
+    newPage(); h2(`9. Your nine-year map, ${fy} to ${fy + 8}`);
     p('In this system, the same nine stars rotate through your position over a nine-year cycle. Knowing which star lands on you each year lets you plan: some years favor building, some favor rest, and one tends to bring the turn.');
     const rows = [[{ t: 'Year', b: true }, { t: 'Your star', b: true }, { t: 'What the year favors', b: true }]];
     let turnYear = null;
@@ -212,7 +244,7 @@ function renderDeepDive({ n, name, birth, fy, note }) {
     noteText('Forecasts follow traditional Nine Star Ki symbolism. Sources vary in detail. Use this as a reflection tool, not a prediction.');
 
     // ---- 9 forecast
-    newPage(); h2(`9. Your ${fy} forecast`);
+    newPage(); h2(`10. Your ${fy} forecast`);
     p(`In ${fy} the central star is ${center} ${typeName(center)}. For your number, the star that lands in your position is ${ps} ${typeName(ps)}.`);
     bigNum(ps, YS.title, YS.el);
     p(YS.summary);
@@ -232,7 +264,7 @@ function renderDeepDive({ n, name, birth, fy, note }) {
     })), [110, 140, CW - 250]);
 
     // ---- 10 plan + worksheet
-    newPage(); h2('10. A 30-day practice plan');
+    newPage(); h2('11. A 30-day practice plan');
     table(D.plan, [110, CW - 110]);
     h2('Reflection worksheet');
     p('Take twenty minutes. Write the first honest answer, not the polished one.');

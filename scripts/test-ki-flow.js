@@ -108,15 +108,61 @@ function fakeRedis() { const m = new Map(); return { m, async set(k, v, o) { if 
     assert.strictEqual(o.sent, true); assert.strictEqual(o.k, k); assert.strictEqual(o.tier, 'deep');
     const mail = sent[before2]; const buf = mail.attachments[0].content;
     assert.ok(mail.subject.includes('Deep Dive')); assert.ok(/Deep-Dive\.pdf$/.test(mail.attachments[0].filename)); assert.strictEqual(buf.slice(0, 4).toString(), '%PDF'); assert.ok(buf.length > 20000);
-    assert.ok((buf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length >= 11);
+    assert.ok((buf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length >= 12);
   }
-  ok('deep fulfilment emails a 12 page PDF for every number 1 to 9');
+  ok('deep fulfilment emails a 13 page PDF for every number 1 to 9');
   out = await fulfil.fulfillKiSession({ ...session, id: 'cs_std_after' }); assert.strictEqual(out.tier, 'standard'); assert.ok(!sent[sent.length - 1].subject.includes('Deep Dive')); ok('standard report is unchanged by the new tier');
 
   {
     const kiSrc = require('fs').readFileSync(require('path').join(__dirname, '..', 'nine-star-ki', 'ki.js'), 'utf8');
     assert.ok(!/function\(ev\)\s*\{/.test(kiSrc), 'a handler parameter named ev would shadow the GA helper ev()');
     ok('ki.js has no handler parameter shadowing the GA helper ev()');
+  }
+
+
+  // ---- month star and behavior star
+  {
+    const server = require('../api/_kiStars');
+    const client = require('../nine-star-ki/ki.js');
+    const { personalStar } = require('../api/_kiReport');
+    // four worked examples published with an independent calculator (year.month.behavior)
+    [[1986, 3, 15, '5.1.9'], [1972, 8, 15, '1.2.4'], [2000, 1, 10, '1.6.9'], [1995, 11, 9, '5.2.8']].forEach(([y, m, d, want]) => {
+      const t = server.kiStars(y, m, d); assert.strictEqual([t.p, t.c, t.e].join('.'), want, `${y}-${m}-${d}`);
+    });
+    ok('month and behavior stars match four published worked examples');
+    // browser copy equals server copy on every date 1900 to 2100, and the maths holds together
+    let days = 0;
+    for (let y = 1900; y <= 2100; y++) {
+      const prev = {};
+      for (let m = 1; m <= 12; m++) {
+        for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) {
+          const a = server.kiStars(y, m, d), b = client.kiStars(y, m, d);
+          assert.deepStrictEqual(b, a, `client and server differ on ${y}-${m}-${d}`);
+          assert.ok(a.p >= 1 && a.p <= 9 && a.c >= 1 && a.c <= 9 && a.e >= 1 && a.e <= 9);
+          // the behavior star is the home square of wherever the year star lands in the month chart
+          assert.strictEqual(personalStar(a.e, a.c), a.p, `behavior star definition on ${y}-${m}-${d}`);
+          days++;
+        }
+      }
+    }
+    assert.strictEqual(days, 73414);
+    ok('browser and server star maths agree on every date from 1900 to 2100');
+    // month stars step down by one each solar month, including across the year boundary
+    const { monthIndex } = server;
+    for (let y = 1901; y <= 2099; y++) {
+      const seq = [[2, 4], [3, 6], [4, 5], [5, 6], [6, 6], [7, 7], [8, 8], [9, 8], [10, 8], [11, 7], [12, 7], [1, 6]].map(([m, d]) => server.kiStars(m === 1 ? y + 1 : y, m, d).c);
+      for (let i = 1; i < 12; i++) assert.strictEqual(seq[i], ((seq[i - 1] - 2 + 9) % 9) + 1, `month step ${i} in ${y}`);
+      const nextFeb = server.kiStars(y + 1, 2, 4).c; assert.strictEqual(nextFeb, ((seq[11] - 2 + 9) % 9) + 1, `Jan to Feb across ${y}`);
+    }
+    assert.strictEqual(monthIndex(1, 5), 10); assert.strictEqual(monthIndex(1, 6), 11); assert.strictEqual(monthIndex(2, 3), 11); assert.strictEqual(monthIndex(2, 4), 0);
+    ok('month stars descend one per solar month, continuing across the year boundary');
+    const fs2 = require('fs'), path2 = require('path');
+    const stars = require('../api/_ki-stars-data.json');
+    for (let n = 1; n <= 9; n++) assert.ok(stars.character[n].inner && stars.character[n].needs && stars.character[n].stress && stars.energetic[n].outer && stars.energetic[n].misread && stars.energetic[n].tip);
+    const kiSrc2 = fs2.readFileSync(path2.join(__dirname, '..', 'nine-star-ki', 'ki.js'), 'utf8');
+    assert.ok(kiSrc2.includes('/api/subscribe') && kiSrc2.includes('ki_stars_unlock') && kiSrc2.includes('ki_stars_unlocked'));
+    assert.ok(!/[\u2014\u2013]/.test(kiSrc2), 'ki.js contains a dash');
+    ok('star copy is complete and the email unlock is wired in ki.js');
   }
 
   console.log(`\n${n} checks passed`);

@@ -38,7 +38,7 @@ function emailHtml(name, typeName, n, fy, deep) {
 <p style="letter-spacing:.3em;color:#d4a574;margin:0 0 20px;font-size:14px;">ORACELIS</p>
 <h1 style="font-size:24px;margin:0 0 16px;color:#e8e4f0;">${deep ? 'Your Nine Star Ki Deep Dive is ready' : 'Your Nine Star Ki report is ready'}</h1>
 <p style="line-height:1.6;">${hi}</p>
-<p style="line-height:1.6;">${deep ? `Your Deep Dive is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the guide includes your nine-year map from ${fy}, your ${fy} forecast, a month-by-month plan, and a 30-day practice.` : `Your personal report is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the report includes your ${fy} forecast and a month-by-month guide.`}</p>
+<p style="line-height:1.6;">${deep ? `Your Deep Dive is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the guide includes your month and behavior stars, your nine-year map from ${fy}, your ${fy} forecast, a month-by-month plan, and a 30-day practice.` : `Your personal report is attached as a PDF. Your Ki number is <strong style="color:#d4a574;">${n}, ${esc(typeName)}</strong>, and the report includes your ${fy} forecast and a month-by-month guide.`}</p>
 <p style="line-height:1.6;">Read it with a cup of tea, and use the worksheet at the end. If anything looks wrong, such as a mistyped birth date, just reply to this email and we will fix it.</p>
 <p style="line-height:1.6;color:#a8a4b8;font-size:13px;">This report is traditional symbolism offered for reflection and entertainment, not medical, financial, or psychological advice.</p>
 </div></div>`;
